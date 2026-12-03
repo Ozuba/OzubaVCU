@@ -1,0 +1,53 @@
+# --- KiCad ---
+# Automatic backups and autosave files
+*-backups/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-bak
+*~
+_autosave-*
+\#auto_saved_files\#
+
+# Lock files (open project/editor)
+*.lck
+~*.lck
+
+# Local per-user project settings (window layout, visibility, etc.)
+*.kicad_prl
+
+# Caches
+fp-info-cache
+*-cache.lib
+*.cache
+
+# Simulation / netlist / misc generated files
+*.net
+*.xml
+*.erc
+*.drc
+*.rpt
+
+# Fabrication outputs (regenerate from source; remove these lines to commit them)
+gerbers/
+fab/
+production/
+*.gbr
+*.drl
+*.gbrjob
+*.pos
+
+# --- Firmware (future) ---
+build/
+.pio/
+*.o
+*.elf
+*.hex
+*.map
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

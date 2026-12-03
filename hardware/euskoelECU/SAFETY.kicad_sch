@@ -1,0 +1,423 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "09cd1092-4499-456e-8628-3089b5566d02")
+	(paper "A4")
+	(lib_symbols
+		(symbol "JLCImport:SN74LVC1G123DCTR"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 8.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74LVC1G123DCTR"
+				(at 0 -8.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "JLCImport:SN74LVC1G123DCTR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010302_Texas-Instruments-SN74LVC1G123DCTR_C123302.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "-40℃~+125℃ 1 1.65V~5.5V 18.5ns 20uA 32mA 32mA 74LVC Monostable Reset input、Adjustable pulse width、Retriggerable function Schmitt trigger SSOP-8 Monostable Multivibrators ROHS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C123302"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer Part" "SN74LVC1G123DCTR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "C123302 SM8_L3.2-W2.9-P0.65-LS4.3-BR SN74LVC1G123DCTR Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SN74LVC1G123DCTR_0_1"
+				(circle
+					(center -10.795 5.715)
+					(radius 0.381)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 9.652 -6.35) (xy 9.7511 -6.3402) (xy 9.8464 -6.3113) (xy 9.9342 -6.2644) (xy 10.0112 -6.2012)
+						(xy 10.0744 -6.1242) (xy 10.1213 -6.0364) (xy 10.1502 -5.9411) (xy 10.16 -5.842) (xy 10.1502 5.9411)
+						(xy 10.1213 6.0364) (xy 10.0744 6.1242) (xy 10.0112 6.2012) (xy 9.9342 6.2644) (xy 9.8464 6.3113)
+						(xy 9.7511 6.3402) (xy 9.652 6.35) (xy -11.0211 6.3402) (xy -11.1164 6.3113) (xy -11.2042 6.2644)
+						(xy -11.2812 6.2012) (xy -11.3444 6.1242) (xy -11.3913 6.0364) (xy -11.4202 5.9411) (xy -11.43 5.842)
+						(xy -11.4202 -5.9411) (xy -11.3913 -6.0364) (xy -11.3444 -6.1242) (xy -11.2812 -6.2012) (xy -11.2042 -6.2644)
+						(xy -11.1164 -6.3113) (xy -11.0211 -6.3402) (xy -10.922 -6.35) (xy 9.652 -6.35)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin unspecified line
+					(at -13.97 3.81 0)
+					(length 2.54)
+					(name "#A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -13.97 1.27 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -13.97 -1.27 0)
+					(length 2.54)
+					(name "#CLR"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at -13.97 -3.81 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 -3.81 180)
+					(length 2.54)
+					(name "Q"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 -1.27 180)
+					(length 2.54)
+					(name "CEXT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 1.27 180)
+					(length 2.54)
+					(name "REXT/CEXT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 3.81 180)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol
+		(lib_id "JLCImport:SN74LVC1G123DCTR")
+		(at 140.97 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "922ed465-0c2b-403e-bf00-2c17a45897f5")
+		(property "Reference" "U13"
+			(at 140.335 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SN74LVC1G123DCTR"
+			(at 140.335 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "JLCImport:SN74LVC1G123DCTR"
+			(at 140.97 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010302_Texas-Instruments-SN74LVC1G123DCTR_C123302.pdf"
+			(at 140.97 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-40℃~+125℃ 1 1.65V~5.5V 18.5ns 20uA 32mA 32mA 74LVC Monostable Reset input、Adjustable pulse width、Retriggerable function Schmitt trigger SSOP-8 Monostable Multivibrators ROHS"
+			(at 140.97 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C123302"
+			(at 140.97 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 140.97 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "SN74LVC1G123DCTR"
+			(at 140.97 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "2b3fd458-6bdb-4c40-818c-f85086d8447a")
+		)
+		(pin "2"
+			(uuid "64db4beb-2946-4b7c-9c18-09baee5b8837")
+		)
+		(pin "5"
+			(uuid "17eb2ac6-088b-46f5-95fe-0aa11494c369")
+		)
+		(pin "8"
+			(uuid "3b066a61-bc1c-4171-a570-add26f47bd1b")
+		)
+		(pin "7"
+			(uuid "307bb9e0-ab6d-41f9-bbbb-71cd0e6c6017")
+		)
+		(pin "6"
+			(uuid "060fe9e7-5a55-4613-861e-9a809b0377df")
+		)
+		(pin "1"
+			(uuid "8a257ccc-162e-473b-849b-0324a420bbb9")
+		)
+		(pin "3"
+			(uuid "80bbdea9-4b78-4a50-8cc9-9b45928e088e")
+		)
+		(instances
+			(project "euskoelECU"
+				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
+					(reference "U13")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

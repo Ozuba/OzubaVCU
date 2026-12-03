@@ -1,0 +1,9 @@
+Manufacturer=Eaton
+PartNumber=KW-5R5C104-R
+PartCategory=Capacitor Polarised
+PackageCategory=Other
+PinCount=2
+Version=1.2
+Released=2021-02-23 09:41:21
+Downloaded=2026-12-03 13:38:24
+3D=Y
