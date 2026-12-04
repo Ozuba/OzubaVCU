@@ -13,3 +13,4 @@ An electronic control unit for euskoelec driverless vehicles
 
 # Safety concept
 - LOW side swithcs + relé SL para el high side
+- Medición de tensión del supply
