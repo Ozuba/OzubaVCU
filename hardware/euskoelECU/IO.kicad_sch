@@ -1291,6 +1291,142 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+3.3V"
+			(power global)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3.3V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3.3V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3.3V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(hide yes)
+					(name "+3.3V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -1316,7 +1452,7 @@
 					)
 				)
 			)
-			(property "Value" "+3V3"
+			(property "Value" "+3.3V"
 				(at 0 3.556 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4998,7 +5134,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "00b9d23a-0572-4a84-b5c9-191e82d21cd8")
-		(property "Reference" "#PWR0100"
+		(property "Reference" "#PWR094"
 			(at 154.94 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -5058,7 +5194,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0100")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -5076,7 +5212,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "017841a0-09c5-4bb0-978b-f4083572bcb3")
-		(property "Reference" "#PWR0123"
+		(property "Reference" "#PWR075"
 			(at 55.88 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -5136,7 +5272,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0123")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -5154,7 +5290,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "02a2ce8b-c1db-47bc-89fa-f74025269d21")
-		(property "Reference" "R77"
+		(property "Reference" "R16"
 			(at 41.91 147.32 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5174,7 +5310,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 41.91 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -5216,7 +5352,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R77")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -5234,7 +5370,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "02ed1fd7-e60e-4af0-9389-1de395e26424")
-		(property "Reference" "C8"
+		(property "Reference" "C34"
 			(at 123.952 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5256,7 +5392,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 125.73 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5298,7 +5434,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C8")
+					(reference "C34")
 					(unit 1)
 				)
 			)
@@ -5316,7 +5452,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "04844d6f-f95a-4df5-ac43-94af5a921389")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR089"
 			(at 154.94 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5376,7 +5512,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR08")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -5395,7 +5531,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "06394775-79a8-4a88-b8ac-a1415d4230b8")
-		(property "Reference" "U17"
+		(property "Reference" "U11"
 			(at 196.85 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5496,7 +5632,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U17")
+					(reference "U11")
 					(unit 1)
 				)
 			)
@@ -5514,7 +5650,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "083c2b6a-12d2-4ad4-bc18-5581ea91e5ed")
-		(property "Reference" "U4"
+		(property "Reference" "U6"
 			(at 135.89 13.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5534,7 +5670,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 133.35 17.78 0)
 			(hide yes)
 			(show_name no)
@@ -5612,7 +5748,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U4")
+					(reference "U6")
 					(unit 5)
 				)
 			)
@@ -5630,7 +5766,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "098f52aa-c4cc-420c-8494-3c588b19f722")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR070"
 			(at 54.61 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -5690,7 +5826,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR021")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -5708,7 +5844,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0b4585d4-48ad-488d-a6a1-a868172cd56d")
-		(property "Reference" "R17"
+		(property "Reference" "R14"
 			(at 41.91 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5728,7 +5864,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 41.91 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5770,7 +5906,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R17")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -5789,7 +5925,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0b770a1a-2f52-4aa5-a3e2-404e36cc4fda")
-		(property "Reference" "R28"
+		(property "Reference" "R60"
 			(at 224.79 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5809,7 +5945,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 224.79 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -5851,7 +5987,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R28")
+					(reference "R60")
 					(unit 1)
 				)
 			)
@@ -5869,7 +6005,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0f968e0e-0e5a-49f6-969e-36a24ae8aa34")
-		(property "Reference" "D6"
+		(property "Reference" "D11"
 			(at 36.83 30.4799 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5933,7 +6069,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D6")
+					(reference "D11")
 					(unit 1)
 				)
 			)
@@ -5951,7 +6087,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1011d2aa-fa9c-4dd1-b91b-8c22491bb432")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR079"
 			(at 102.87 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -6012,7 +6148,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR011")
+					(reference "#PWR079")
 					(unit 1)
 				)
 			)
@@ -6030,7 +6166,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "105314e8-1522-42e1-a304-29744c5b9dbf")
-		(property "Reference" "#PWR0102"
+		(property "Reference" "#PWR055"
 			(at 33.02 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -6090,7 +6226,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0102")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -6108,7 +6244,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "10bc4148-326c-4af5-89d7-cf3de5f16ce8")
-		(property "Reference" "C11"
+		(property "Reference" "C24"
 			(at 67.31 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6130,7 +6266,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 64.77 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6172,7 +6308,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C11")
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -6189,7 +6325,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "12d9ab68-3828-4cf1-8b8f-aab821974700")
-		(property "Reference" "U4"
+		(property "Reference" "U6"
 			(at 138.43 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6209,7 +6345,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 135.89 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6287,7 +6423,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U4")
+					(reference "U6")
 					(unit 4)
 				)
 			)
@@ -6306,7 +6442,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "17ae8593-e5b3-4614-8ab3-3a447d26aefe")
-		(property "Reference" "R68"
+		(property "Reference" "R38"
 			(at 115.57 113.0299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6328,7 +6464,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 118.11 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -6370,7 +6506,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R68")
+					(reference "R38")
 					(unit 1)
 				)
 			)
@@ -6389,7 +6525,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1a64580b-1336-49a6-b504-6a476b520c40")
-		(property "Reference" "U15"
+		(property "Reference" "U9"
 			(at 196.85 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6490,7 +6626,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U15")
+					(reference "U9")
 					(unit 1)
 				)
 			)
@@ -6509,7 +6645,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1b825051-5b12-4ce8-a0d0-eeafd2c90667")
-		(property "Reference" "R72"
+		(property "Reference" "R48"
 			(at 149.86 127 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6529,7 +6665,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 149.86 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -6571,7 +6707,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R72")
+					(reference "R48")
 					(unit 1)
 				)
 			)
@@ -6590,7 +6726,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1bbf3ee0-b453-4396-8bba-9d15ee1a9d7d")
-		(property "Reference" "R8"
+		(property "Reference" "R39"
 			(at 116.84 50.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6612,7 +6748,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 119.38 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -6654,7 +6790,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R8")
+					(reference "R39")
 					(unit 1)
 				)
 			)
@@ -6672,7 +6808,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1c2d097a-46f7-4326-a8c4-85b6e6a14acb")
-		(property "Reference" "D34"
+		(property "Reference" "D22"
 			(at 48.26 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6737,7 +6873,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D34")
+					(reference "D22")
 					(unit 1)
 				)
 			)
@@ -6755,7 +6891,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1c3cc150-53a0-49fe-96f0-8a6d6ffd1035")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR088"
 			(at 149.86 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -6816,7 +6952,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR097")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -6835,7 +6971,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1df2d425-b330-4fdc-b048-cf8f78a9d646")
-		(property "Reference" "R70"
+		(property "Reference" "R43"
 			(at 116.84 147.3199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6857,7 +6993,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 119.38 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -6899,14 +7035,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R70")
+					(reference "R43")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 39.37 139.7 180)
 		(unit 1)
 		(body_style 1)
@@ -6917,7 +7053,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1f51f2ce-0b89-4783-9cb7-97fe59b98770")
-		(property "Reference" "#PWR0110"
+		(property "Reference" "#PWR063"
 			(at 39.37 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6928,7 +7064,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 39.37 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6977,7 +7113,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0110")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -6995,7 +7131,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "211d59a3-d682-4bb4-95a2-d0f339e711e5")
-		(property "Reference" "R15"
+		(property "Reference" "R13"
 			(at 41.91 43.18 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7015,7 +7151,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 41.91 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -7057,7 +7193,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R15")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -7076,7 +7212,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2449b2ad-0560-4121-a98f-80a774a9bc37")
-		(property "Reference" "R75"
+		(property "Reference" "R52"
 			(at 151.13 107.95 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7096,7 +7232,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 151.13 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7138,7 +7274,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R75")
+					(reference "R52")
 					(unit 1)
 				)
 			)
@@ -7157,7 +7293,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2a379cc6-4525-43b4-a468-1a8566df75f4")
-		(property "Reference" "U14"
+		(property "Reference" "U8"
 			(at 196.85 25.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7258,7 +7394,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U14")
+					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -7275,7 +7411,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2a91fc34-f2c3-42e0-b839-d11f3d5ee2f0")
-		(property "Reference" "U21"
+		(property "Reference" "U7"
 			(at 138.176 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7295,7 +7431,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 135.89 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -7373,7 +7509,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U21")
+					(reference "U7")
 					(unit 2)
 				)
 			)
@@ -7391,7 +7527,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2fa2c9a0-6531-448e-aa1e-afe223dc3cab")
-		(property "Reference" "C40"
+		(property "Reference" "C42"
 			(at 157.48 133.3499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7413,7 +7549,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 154.94 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -7455,7 +7591,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C40")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -7474,7 +7610,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "32d0299f-c856-48a1-96da-be6d754e2602")
-		(property "Reference" "R26"
+		(property "Reference" "R59"
 			(at 224.79 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7494,7 +7630,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 224.79 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -7536,7 +7672,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R26")
+					(reference "R59")
 					(unit 1)
 				)
 			)
@@ -7555,7 +7691,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "35628992-c393-48fa-8848-7ae45b64d02d")
-		(property "Reference" "R67"
+		(property "Reference" "R36"
 			(at 114.3 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7575,7 +7711,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 114.3 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7617,7 +7753,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R67")
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -7718,7 +7854,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "370c880c-1797-4a42-98d2-005a9ee657ba")
-		(property "Reference" "R71"
+		(property "Reference" "R44"
 			(at 116.84 162.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7740,7 +7876,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 119.38 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -7782,7 +7918,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R71")
+					(reference "R44")
 					(unit 1)
 				)
 			)
@@ -7800,7 +7936,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3712701c-39e4-4c2e-aa0f-3f22f7359c12")
-		(property "Reference" "D12"
+		(property "Reference" "D26"
 			(at 106.68 66.0399 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7864,7 +8000,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D12")
+					(reference "D26")
 					(unit 1)
 				)
 			)
@@ -7882,7 +8018,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "37ab1280-f8e0-4632-8b6e-b6b997b225b8")
-		(property "Reference" "C65"
+		(property "Reference" "C26"
 			(at 67.31 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7904,7 +8040,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 64.77 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7946,7 +8082,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C65")
+					(reference "C26")
 					(unit 1)
 				)
 			)
@@ -7964,7 +8100,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "38582be9-b50c-4e1d-9d85-6d52e2fcfddc")
-		(property "Reference" "C2"
+		(property "Reference" "C31"
 			(at 121.92 31.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7986,7 +8122,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 124.46 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -8028,7 +8164,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C2")
+					(reference "C31")
 					(unit 1)
 				)
 			)
@@ -8047,7 +8183,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "38a40b69-fec9-4a14-ac8f-dee4135a6164")
-		(property "Reference" "R22"
+		(property "Reference" "R53"
 			(at 217.17 36.8301 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8069,7 +8205,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 214.63 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -8111,7 +8247,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R22")
+					(reference "R53")
 					(unit 1)
 				)
 			)
@@ -8129,7 +8265,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3994045e-60f1-4dde-b190-99330eaed14b")
-		(property "Reference" "C7"
+		(property "Reference" "C33"
 			(at 123.19 50.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8151,7 +8287,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 125.73 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -8193,7 +8329,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C7")
+					(reference "C33")
 					(unit 1)
 				)
 			)
@@ -8211,7 +8347,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3a43747f-fc06-4447-9cd8-8c9ace612c4b")
-		(property "Reference" "R83"
+		(property "Reference" "R28"
 			(at 58.42 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8233,7 +8369,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 55.88 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -8275,7 +8411,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R83")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -8293,7 +8429,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3a9aa84e-eed5-4061-91a3-837e12fd68a4")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR057"
 			(at 34.29 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -8353,7 +8489,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR015")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -8372,7 +8508,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3a9b2970-4811-4f6d-bc09-605947a49e18")
-		(property "Reference" "R1"
+		(property "Reference" "R29"
 			(at 113.03 24.13 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8392,7 +8528,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 113.03 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -8434,7 +8570,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R1")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -8452,7 +8588,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3bf543e0-9a78-47ac-822b-c307f59af150")
-		(property "Reference" "C14"
+		(property "Reference" "C32"
 			(at 121.92 113.0299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8474,7 +8610,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 124.46 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -8516,7 +8652,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C14")
+					(reference "C32")
 					(unit 1)
 				)
 			)
@@ -8533,7 +8669,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3cd8d628-187d-4e74-982f-0ff16f005862")
-		(property "Reference" "U4"
+		(property "Reference" "U6"
 			(at 138.176 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8553,7 +8689,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 135.89 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -8631,7 +8767,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U4")
+					(reference "U6")
 					(unit 2)
 				)
 			)
@@ -8649,7 +8785,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3faaa2ac-a338-4d40-b662-0b1fed05fb16")
-		(property "Reference" "R76"
+		(property "Reference" "R15"
 			(at 41.91 127 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8669,7 +8805,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 41.91 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -8711,7 +8847,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R76")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -8730,7 +8866,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "40d2f22d-c23a-4aaf-bb2e-96d05e0e950b")
-		(property "Reference" "R24"
+		(property "Reference" "R58"
 			(at 224.79 53.34 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8750,7 +8886,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 224.79 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8792,7 +8928,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R24")
+					(reference "R58")
 					(unit 1)
 				)
 			)
@@ -8811,7 +8947,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "428f30be-65c8-4667-9afa-3a880ecd768b")
-		(property "Reference" "R11"
+		(property "Reference" "R33"
 			(at 114.3 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8831,7 +8967,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 114.3 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8873,7 +9009,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R11")
+					(reference "R33")
 					(unit 1)
 				)
 			)
@@ -8891,7 +9027,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "42a91ebf-42f8-4b4a-bd45-0cf480f166c3")
-		(property "Reference" "D28"
+		(property "Reference" "D10"
 			(at 35.56 154.9399 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8955,7 +9091,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D28")
+					(reference "D10")
 					(unit 1)
 				)
 			)
@@ -8973,7 +9109,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4386fc08-9b70-4acc-a2f2-595dadff7b90")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR090"
 			(at 154.94 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9033,7 +9169,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR09")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -9051,7 +9187,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4491aa06-c670-4fc1-b267-5232a577c570")
-		(property "Reference" "R16"
+		(property "Reference" "R21"
 			(at 57.15 50.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9073,7 +9209,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 54.61 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9115,7 +9251,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R16")
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -9133,7 +9269,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "44978612-4f94-4f51-9de5-0ca9b103b27c")
-		(property "Reference" "D11"
+		(property "Reference" "D25"
 			(at 106.68 50.7999 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9197,7 +9333,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D11")
+					(reference "D25")
 					(unit 1)
 				)
 			)
@@ -9216,7 +9352,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "45d55437-0a2d-488d-80ca-e3d4817cab43")
-		(property "Reference" "R73"
+		(property "Reference" "R49"
 			(at 149.86 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9236,7 +9372,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 149.86 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -9278,7 +9414,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R73")
+					(reference "R49")
 					(unit 1)
 				)
 			)
@@ -9296,7 +9432,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "45e5a329-bb49-41a8-8e2e-feda0f99620c")
-		(property "Reference" "D23"
+		(property "Reference" "D28"
 			(at 106.68 132.0799 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9360,7 +9496,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D23")
+					(reference "D28")
 					(unit 1)
 				)
 			)
@@ -9378,7 +9514,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4827c32a-49cb-45c1-b26c-16e851c2c46c")
-		(property "Reference" "C59"
+		(property "Reference" "C44"
 			(at 157.48 163.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9400,7 +9536,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 154.94 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9442,7 +9578,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C59")
+					(reference "C44")
 					(unit 1)
 				)
 			)
@@ -9460,7 +9596,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b2ae093-1a48-4c6c-a6a4-175c62fce69d")
-		(property "Reference" "D29"
+		(property "Reference" "D13"
 			(at 36.83 114.2999 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9524,7 +9660,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D29")
+					(reference "D13")
 					(unit 1)
 				)
 			)
@@ -9542,7 +9678,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4bce7c55-d1fc-4791-98da-ba94b6be08a4")
-		(property "Reference" "C76"
+		(property "Reference" "C30"
 			(at 68.58 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9564,7 +9700,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 66.04 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -9606,7 +9742,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C76")
+					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -9624,7 +9760,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4d926fe9-963a-4d5f-b741-ccc67608f40e")
-		(property "Reference" "D32"
+		(property "Reference" "D18"
 			(at 46.99 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9689,7 +9825,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D32")
+					(reference "D18")
 					(unit 1)
 				)
 			)
@@ -9708,7 +9844,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4dd5cd0a-0708-4ac1-8a59-52d54ddc5eb7")
-		(property "Reference" "R65"
+		(property "Reference" "R34"
 			(at 114.3 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9728,7 +9864,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 114.3 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -9770,14 +9906,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R65")
+					(reference "R34")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 39.37 55.88 180)
 		(unit 1)
 		(body_style 1)
@@ -9788,7 +9924,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4ee74b13-5fbf-4116-ba04-a9d68974b6c1")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR061"
 			(at 39.37 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9799,7 +9935,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 39.37 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9848,14 +9984,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR017")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 128.27 100.33 90)
 		(unit 1)
 		(body_style 1)
@@ -9866,7 +10002,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4f2831f4-98b9-4fff-85cb-703eba26b83d")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR086"
 			(at 132.08 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -9877,7 +10013,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 124.46 100.3299 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9927,7 +10063,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR096")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -9945,7 +10081,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5218f493-99de-41e4-8c4f-2f219b8957be")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR074"
 			(at 55.88 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -10005,7 +10141,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR024")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -10023,7 +10159,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "55970a55-e0f3-42a8-8daf-8b8b46ebad7c")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR069"
 			(at 54.61 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10083,7 +10219,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR018")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -10101,7 +10237,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5803f85e-3cb7-433f-8f84-8e8edf4ea8ae")
-		(property "Reference" "R14"
+		(property "Reference" "R17"
 			(at 43.18 22.86 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10121,7 +10257,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 43.18 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -10163,7 +10299,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R14")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -10181,7 +10317,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "59968415-6d67-4c34-8cd2-b32e2d315bb0")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR083"
 			(at 102.87 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -10242,7 +10378,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR094")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -10260,7 +10396,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5a491707-cc86-4d72-841d-a282a404ef35")
-		(property "Reference" "#PWR0116"
+		(property "Reference" "#PWR071"
 			(at 54.61 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -10320,7 +10456,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0116")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -10338,7 +10474,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5b37dae3-8c87-4ef0-9c51-60cb9f7a3ce9")
-		(property "Reference" "C10"
+		(property "Reference" "C23"
 			(at 67.31 50.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10360,7 +10496,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 64.77 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -10402,14 +10538,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C10")
+					(reference "C23")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 40.64 35.56 180)
 		(unit 1)
 		(body_style 1)
@@ -10420,7 +10556,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5cfe661a-76ae-4b38-8818-6e5a7ff123da")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR065"
 			(at 40.64 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -10431,7 +10567,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 40.64 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10480,7 +10616,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR04")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -10498,7 +10634,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5dec5e0f-7ea7-4fba-8a5c-5ce28033dc6c")
-		(property "Reference" "R20"
+		(property "Reference" "R26"
 			(at 58.42 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10520,7 +10656,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 55.88 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -10562,7 +10698,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R20")
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -10581,7 +10717,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "60e91f86-4025-4228-a8d8-95d3b66670e1")
-		(property "Reference" "R21"
+		(property "Reference" "R57"
 			(at 224.79 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10601,7 +10737,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 224.79 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -10643,7 +10779,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R21")
+					(reference "R57")
 					(unit 1)
 				)
 			)
@@ -10662,7 +10798,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "629e8e3b-78e8-4e01-869c-64c93fce4cf2")
-		(property "Reference" "R3"
+		(property "Reference" "R51"
 			(at 151.13 26.67 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10682,7 +10818,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 151.13 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -10724,7 +10860,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R3")
+					(reference "R51")
 					(unit 1)
 				)
 			)
@@ -10743,7 +10879,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6592ecf8-97c5-4c74-a643-3ee328f16a58")
-		(property "Reference" "U16"
+		(property "Reference" "U10"
 			(at 196.85 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10844,7 +10980,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U16")
+					(reference "U10")
 					(unit 1)
 				)
 			)
@@ -10862,7 +10998,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "67733534-fa99-4561-9130-40e042304b6c")
-		(property "Reference" "R78"
+		(property "Reference" "R19"
 			(at 43.18 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10882,7 +11018,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 43.18 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10924,7 +11060,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R78")
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -10942,7 +11078,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "68123f93-8862-43a0-893e-4d568f839aa9")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR099"
 			(at 214.63 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -11002,7 +11138,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR027")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -11020,7 +11156,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6a3fbebc-fdd9-4519-bed8-1086e1670a79")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR082"
 			(at 102.87 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -11081,14 +11217,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR093")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 128.27 19.05 90)
 		(unit 1)
 		(body_style 1)
@@ -11099,7 +11235,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6a8f9299-1275-44f8-bd01-b62308e2e3b8")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR085"
 			(at 132.08 19.05 0)
 			(hide yes)
 			(show_name no)
@@ -11110,7 +11246,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 124.46 19.0499 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11160,7 +11296,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR06")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -11179,7 +11315,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6d0cad33-c4d4-4665-8b83-aaa6255f5bf3")
-		(property "Reference" "R4"
+		(property "Reference" "R45"
 			(at 149.86 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11199,7 +11335,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 149.86 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -11241,7 +11377,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R4")
+					(reference "R45")
 					(unit 1)
 				)
 			)
@@ -11259,7 +11395,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6e1cab74-2199-4416-a76c-24b094bc2705")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR078"
 			(at 101.6 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -11320,7 +11456,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR092")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -11338,7 +11474,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6e964ee7-8e1c-4682-8861-5f5b8376f509")
-		(property "Reference" "#PWR0104"
+		(property "Reference" "#PWR059"
 			(at 34.29 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -11398,7 +11534,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0104")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -11416,7 +11552,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6f0a7d59-fffa-4f6a-a1a4-1b04e8a33456")
-		(property "Reference" "C61"
+		(property "Reference" "C46"
 			(at 158.75 114.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11438,7 +11574,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 156.21 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -11480,7 +11616,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C61")
+					(reference "C46")
 					(unit 1)
 				)
 			)
@@ -11499,7 +11635,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6fc45aa9-e96d-40cb-8b04-742d9d5ee809")
-		(property "Reference" "R9"
+		(property "Reference" "R32"
 			(at 114.3 58.42 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11519,7 +11655,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 114.3 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11561,7 +11697,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R9")
+					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -11579,7 +11715,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "71a0712f-49c6-478a-ab02-34c39fe1cf7e")
-		(property "Reference" "R80"
+		(property "Reference" "R23"
 			(at 57.15 134.6199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11601,7 +11737,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 54.61 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -11643,7 +11779,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R80")
+					(reference "R23")
 					(unit 1)
 				)
 			)
@@ -11662,7 +11798,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "723dfa24-261b-4aa9-b089-481522c8627a")
-		(property "Reference" "R5"
+		(property "Reference" "R46"
 			(at 149.86 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11682,7 +11818,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 149.86 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -11724,7 +11860,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R5")
+					(reference "R46")
 					(unit 1)
 				)
 			)
@@ -11742,7 +11878,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "75a32095-82e5-4f63-a094-da962c4066f9")
-		(property "Reference" "C32"
+		(property "Reference" "C38"
 			(at 123.19 162.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11764,7 +11900,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 125.73 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -11806,7 +11942,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C32")
+					(reference "C38")
 					(unit 1)
 				)
 			)
@@ -11824,7 +11960,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "75fc319f-009c-4647-877a-d4136d6e2dfb")
-		(property "Reference" "D3"
+		(property "Reference" "D16"
 			(at 46.99 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11889,7 +12025,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D3")
+					(reference "D16")
 					(unit 1)
 				)
 			)
@@ -11908,7 +12044,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7751dcb7-a818-41ac-9ddb-dd61ed734eb5")
-		(property "Reference" "R2"
+		(property "Reference" "R37"
 			(at 115.57 31.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11930,7 +12066,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 118.11 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -11972,7 +12108,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R2")
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -11990,7 +12126,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "794274a4-3c08-4bb3-aff1-887290c9fbce")
-		(property "Reference" "#PWR0103"
+		(property "Reference" "#PWR056"
 			(at 33.02 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -12050,7 +12186,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0103")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -12068,7 +12204,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7d77f596-77df-41c2-8ce8-b0b51c4bc0ae")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR0100"
 			(at 214.63 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -12128,7 +12264,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR028")
+					(reference "#PWR0100")
 					(unit 1)
 				)
 			)
@@ -12146,7 +12282,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7df61dbd-73e3-46c9-b7e0-f8b3372393cc")
-		(property "Reference" "D33"
+		(property "Reference" "D21"
 			(at 48.26 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12211,7 +12347,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D33")
+					(reference "D21")
 					(unit 1)
 				)
 			)
@@ -12229,7 +12365,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "82960816-32cd-4945-bd0e-6c1deed61bf0")
-		(property "Reference" "#PWR0109"
+		(property "Reference" "#PWR060"
 			(at 34.29 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -12289,7 +12425,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0109")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -12307,7 +12443,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "82b5f911-badd-4fd1-bcc1-a23cea6d615f")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR054"
 			(at 33.02 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -12367,7 +12503,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR019")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -12385,7 +12521,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "837c9794-12dd-431f-90ab-2b26096b5982")
-		(property "Reference" "#PWR098"
+		(property "Reference" "#PWR092"
 			(at 154.94 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -12445,7 +12581,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR098")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -12463,7 +12599,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "841c0f45-b43c-4087-bd9b-9267c193c75f")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR084"
 			(at 102.87 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -12524,7 +12660,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR095")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -12542,7 +12678,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "85f88844-e1ea-409b-b0ef-feefc4e049dd")
-		(property "Reference" "#PWR099"
+		(property "Reference" "#PWR093"
 			(at 154.94 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -12602,7 +12738,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR099")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -12621,7 +12757,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "87c01e43-42a8-42f1-abbc-74d68b1eb09e")
-		(property "Reference" "R10"
+		(property "Reference" "R40"
 			(at 116.84 66.0399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12643,7 +12779,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 119.38 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -12685,7 +12821,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R10")
+					(reference "R40")
 					(unit 1)
 				)
 			)
@@ -12703,7 +12839,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "897d9dea-6877-4f48-8163-74ace1d5247a")
-		(property "Reference" "D25"
+		(property "Reference" "D30"
 			(at 106.68 162.5599 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12767,7 +12903,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D25")
+					(reference "D30")
 					(unit 1)
 				)
 			)
@@ -12785,7 +12921,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8a65ca0d-5d2d-4c4c-ade8-3462d4eef64a")
-		(property "Reference" "C6"
+		(property "Reference" "C41"
 			(at 157.48 82.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12807,7 +12943,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 154.94 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -12849,7 +12985,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C6")
+					(reference "C41")
 					(unit 1)
 				)
 			)
@@ -12868,7 +13004,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c7be92d-e9eb-45cc-b789-e83a3b23ae9e")
-		(property "Reference" "R64"
+		(property "Reference" "R30"
 			(at 113.03 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12888,7 +13024,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 113.03 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -12930,7 +13066,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R64")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -12948,7 +13084,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9420f922-239c-4703-9d1e-27246262b555")
-		(property "Reference" "D10"
+		(property "Reference" "D23"
 			(at 105.41 31.7499 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13012,7 +13148,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D10")
+					(reference "D23")
 					(unit 1)
 				)
 			)
@@ -13030,7 +13166,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "94975467-2ecd-4263-96cc-fef745d8ba60")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR077"
 			(at 101.6 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -13091,7 +13227,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR02")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -13109,7 +13245,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "96b19f2d-a904-45b9-8ff8-44252c5e27ec")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR097"
 			(at 214.63 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -13169,7 +13305,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR025")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -13187,7 +13323,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "990b1cf6-7f9e-4706-a6e1-ada97fb26467")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR058"
 			(at 34.29 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -13247,7 +13383,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR022")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -13265,7 +13401,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "99ff4731-b0e9-4207-b2c5-bfe31e0daa56")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR081"
 			(at 102.87 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -13326,7 +13462,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR013")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -13344,7 +13480,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9be15186-5db9-498f-9ffe-1f112a047b96")
-		(property "Reference" "D4"
+		(property "Reference" "D20"
 			(at 48.26 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13409,7 +13545,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D4")
+					(reference "D20")
 					(unit 1)
 				)
 			)
@@ -13427,7 +13563,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9be35269-fa7d-47ab-9741-aec0480a176b")
-		(property "Reference" "U21"
+		(property "Reference" "U7"
 			(at 135.89 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13447,7 +13583,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 133.35 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -13525,7 +13661,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U21")
+					(reference "U7")
 					(unit 5)
 				)
 			)
@@ -13543,7 +13679,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9bfaad5c-8392-47f2-b529-7446854a69be")
-		(property "Reference" "R13"
+		(property "Reference" "R25"
 			(at 58.42 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13565,7 +13701,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 55.88 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -13607,7 +13743,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R13")
+					(reference "R25")
 					(unit 1)
 				)
 			)
@@ -13625,7 +13761,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9c141127-f3bf-40e7-abe6-4e3629c425b5")
-		(property "Reference" "#PWR0124"
+		(property "Reference" "#PWR076"
 			(at 55.88 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -13685,7 +13821,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0124")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -13703,7 +13839,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9d14a087-f701-405b-85d9-e0fedfff4add")
-		(property "Reference" "D26"
+		(property "Reference" "D9"
 			(at 35.56 134.6199 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13767,7 +13903,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D26")
+					(reference "D9")
 					(unit 1)
 				)
 			)
@@ -13785,7 +13921,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9f46c477-0ca1-4c96-a868-5c6d35d0b163")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR087"
 			(at 149.86 19.05 0)
 			(hide yes)
 			(show_name no)
@@ -13846,7 +13982,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR05")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -13865,7 +14001,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a1aeb821-73e2-4c5f-b434-d90c539471dd")
-		(property "Reference" "R69"
+		(property "Reference" "R42"
 			(at 116.84 132.0799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13887,7 +14023,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 119.38 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -13929,14 +14065,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R69")
+					(reference "R42")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 40.64 181.61 180)
 		(unit 1)
 		(body_style 1)
@@ -13947,7 +14083,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a3e3352d-fc93-4e06-be14-cbb76f6bc773")
-		(property "Reference" "#PWR0114"
+		(property "Reference" "#PWR068"
 			(at 40.64 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -13958,7 +14094,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 40.64 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14007,7 +14143,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0114")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -14025,7 +14161,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a5a69f11-15d7-49ae-9dba-595e770f2d13")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR053"
 			(at 33.02 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -14085,7 +14221,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR016")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -14103,7 +14239,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a60d21da-5185-4007-a87d-88915e7f89e3")
-		(property "Reference" "D13"
+		(property "Reference" "D27"
 			(at 106.68 81.2799 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14167,14 +14303,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D13")
+					(reference "D27")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 40.64 119.38 180)
 		(unit 1)
 		(body_style 1)
@@ -14185,7 +14321,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a86e5be9-947b-4c17-b6f0-f2f39dd3221a")
-		(property "Reference" "#PWR0113"
+		(property "Reference" "#PWR067"
 			(at 40.64 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -14196,7 +14332,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 40.64 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14245,7 +14381,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0113")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -14263,7 +14399,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a9fef386-c354-4830-811e-c72daa2a0d19")
-		(property "Reference" "C1"
+		(property "Reference" "C27"
 			(at 68.58 30.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14285,7 +14421,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 66.04 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -14327,7 +14463,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C1")
+					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -14346,7 +14482,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "aac9d325-8bab-477a-846b-144be3848534")
-		(property "Reference" "R25"
+		(property "Reference" "R55"
 			(at 217.17 77.4701 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14368,7 +14504,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 214.63 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -14410,7 +14546,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R25")
+					(reference "R55")
 					(unit 1)
 				)
 			)
@@ -14428,7 +14564,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ac53b2df-da18-49f9-bc39-985a7f4a269f")
-		(property "Reference" "D24"
+		(property "Reference" "D29"
 			(at 106.68 147.3199 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14492,7 +14628,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D24")
+					(reference "D29")
 					(unit 1)
 				)
 			)
@@ -14510,7 +14646,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ac61849c-4a5c-446a-b9c1-931580e49e08")
-		(property "Reference" "C3"
+		(property "Reference" "C45"
 			(at 158.75 33.0199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14532,7 +14668,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 156.21 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -14574,7 +14710,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C3")
+					(reference "C45")
 					(unit 1)
 				)
 			)
@@ -14592,7 +14728,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "adfa05ed-91b9-4f67-b5aa-a347c446542e")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR095"
 			(at 156.21 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -14652,7 +14788,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR07")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -14670,7 +14806,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "af1cb9c3-c89b-47c4-9f7b-6a77d15009d9")
-		(property "Reference" "D2"
+		(property "Reference" "D15"
 			(at 46.99 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14735,7 +14871,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D2")
+					(reference "D15")
 					(unit 1)
 				)
 			)
@@ -14834,7 +14970,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b07831a9-13bf-406a-a1af-e33dd973b89b")
-		(property "Reference" "U21"
+		(property "Reference" "U7"
 			(at 138.176 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14854,7 +14990,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 137.16 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -14932,7 +15068,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U21")
+					(reference "U7")
 					(unit 1)
 				)
 			)
@@ -14950,7 +15086,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b0ab5dcc-7a12-4605-8147-75f97aae80f4")
-		(property "Reference" "C12"
+		(property "Reference" "C28"
 			(at 68.58 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14972,7 +15108,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 66.04 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -15014,14 +15150,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C12")
+					(reference "C28")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 40.64 97.79 180)
 		(unit 1)
 		(body_style 1)
@@ -15032,7 +15168,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b263365b-c34f-4bfe-ab4f-5f2ea0c34c41")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR066"
 			(at 40.64 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -15043,7 +15179,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 40.64 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15092,7 +15228,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR023")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -15111,7 +15247,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b879fee7-7b8e-4296-b92b-cf55e1b547a8")
-		(property "Reference" "R7"
+		(property "Reference" "R31"
 			(at 114.3 43.18 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15131,7 +15267,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 114.3 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -15173,7 +15309,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R7")
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -15191,7 +15327,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b976d7ea-12b2-419d-b762-56603bd233a4")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR073"
 			(at 55.88 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -15251,7 +15387,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR014")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -15268,7 +15404,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc5144c6-6a7f-4224-8805-9afc80032f46")
-		(property "Reference" "U21"
+		(property "Reference" "U7"
 			(at 138.43 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15288,7 +15424,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 135.89 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -15366,7 +15502,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U21")
+					(reference "U7")
 					(unit 4)
 				)
 			)
@@ -15384,7 +15520,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bd0df8c8-81b3-4626-ad5e-803fcf39a272")
-		(property "Reference" "D9"
+		(property "Reference" "D12"
 			(at 36.83 92.7099 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15448,7 +15584,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D9")
+					(reference "D12")
 					(unit 1)
 				)
 			)
@@ -15466,7 +15602,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bd573e3b-fd50-4a80-802b-3546fc8ef5c2")
-		(property "Reference" "D1"
+		(property "Reference" "D19"
 			(at 48.26 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15531,7 +15667,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D1")
+					(reference "D19")
 					(unit 1)
 				)
 			)
@@ -15549,7 +15685,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c34aaecb-5bfa-4a16-9be1-bb9d388e256c")
-		(property "Reference" "C58"
+		(property "Reference" "C43"
 			(at 157.48 148.5899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15571,7 +15707,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 154.94 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -15613,7 +15749,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C58")
+					(reference "C43")
 					(unit 1)
 				)
 			)
@@ -15631,7 +15767,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c49ea396-93a3-4566-9dc4-4fd15ee055db")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR098"
 			(at 214.63 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -15691,7 +15827,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR026")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -15709,7 +15845,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c5392b11-d610-47dc-afcf-a1a81f0644d4")
-		(property "Reference" "#PWR0101"
+		(property "Reference" "#PWR096"
 			(at 156.21 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -15769,7 +15905,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0101")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -15787,7 +15923,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c68b4341-c06c-4b02-b8bd-888f86a7ce63")
-		(property "Reference" "#PWR0118"
+		(property "Reference" "#PWR072"
 			(at 54.61 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -15847,7 +15983,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0118")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -15865,7 +16001,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c6bfec55-5162-45fb-b935-b05aa15627c9")
-		(property "Reference" "C63"
+		(property "Reference" "C25"
 			(at 67.31 134.6199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15887,7 +16023,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 64.77 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -15929,7 +16065,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C63")
+					(reference "C25")
 					(unit 1)
 				)
 			)
@@ -15947,7 +16083,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c79225b1-a581-47b6-bf34-159a6d5055e4")
-		(property "Reference" "D30"
+		(property "Reference" "D14"
 			(at 36.83 176.5299 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16011,7 +16147,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D30")
+					(reference "D14")
 					(unit 1)
 				)
 			)
@@ -16029,7 +16165,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cb986c34-ce54-495b-ae4f-2f2883cfad58")
-		(property "Reference" "R81"
+		(property "Reference" "R24"
 			(at 57.15 154.9399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16051,7 +16187,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 54.61 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -16093,7 +16229,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R81")
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -16112,7 +16248,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cc4764b6-dff1-454d-b1e9-a7324e7c67b4")
-		(property "Reference" "R12"
+		(property "Reference" "R41"
 			(at 116.84 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16134,7 +16270,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 119.38 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -16176,7 +16312,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R12")
+					(reference "R41")
 					(unit 1)
 				)
 			)
@@ -16195,7 +16331,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cccb2c20-f030-41c8-b0b7-dde5764b46af")
-		(property "Reference" "R23"
+		(property "Reference" "R54"
 			(at 217.17 57.1501 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16217,7 +16353,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 214.63 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -16259,7 +16395,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R23")
+					(reference "R54")
 					(unit 1)
 				)
 			)
@@ -16277,7 +16413,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cf4264cb-90cb-4af8-a8ad-70f35f7f4f45")
-		(property "Reference" "C5"
+		(property "Reference" "C40"
 			(at 157.48 67.3099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16299,7 +16435,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 154.94 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -16341,7 +16477,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C5")
+					(reference "C40")
 					(unit 1)
 				)
 			)
@@ -16359,7 +16495,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cf4e044d-edac-436c-bce2-cd8c2c7ef59f")
-		(property "Reference" "C4"
+		(property "Reference" "C39"
 			(at 157.48 52.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16381,7 +16517,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 154.94 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -16423,7 +16559,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C4")
+					(reference "C39")
 					(unit 1)
 				)
 			)
@@ -16441,7 +16577,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d2be3e35-c409-4eb7-9827-5055f3504f18")
-		(property "Reference" "C66"
+		(property "Reference" "C29"
 			(at 68.58 114.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16463,7 +16599,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 66.04 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -16505,14 +16641,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C66")
+					(reference "C29")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 39.37 76.2 180)
 		(unit 1)
 		(body_style 1)
@@ -16523,7 +16659,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "dab282ae-ad5f-48c4-a456-c57c912e0ae0")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR062"
 			(at 39.37 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -16534,7 +16670,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 39.37 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16583,7 +16719,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR020")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -16602,7 +16738,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "db02925e-22ec-4c05-887b-61912affacb1")
-		(property "Reference" "R27"
+		(property "Reference" "R56"
 			(at 217.17 96.5201 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16624,7 +16760,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 214.63 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -16666,7 +16802,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R27")
+					(reference "R56")
 					(unit 1)
 				)
 			)
@@ -16683,7 +16819,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dc8b364c-f9e0-4f67-b7bf-d0222f9031b0")
-		(property "Reference" "U4"
+		(property "Reference" "U6"
 			(at 138.176 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16703,7 +16839,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 137.16 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -16781,7 +16917,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U4")
+					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -16799,7 +16935,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "de7a4b94-4cca-463f-b302-8c9e4f4493ee")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR080"
 			(at 102.87 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16860,7 +16996,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR012")
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -16878,7 +17014,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df54027a-c91b-4138-9293-7cfd1936f53a")
-		(property "Reference" "D14"
+		(property "Reference" "D24"
 			(at 105.41 113.0299 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16942,7 +17078,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D14")
+					(reference "D24")
 					(unit 1)
 				)
 			)
@@ -16960,7 +17096,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e27b884d-e37b-4713-a446-abb18f13426b")
-		(property "Reference" "R79"
+		(property "Reference" "R20"
 			(at 43.18 168.91 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16980,7 +17116,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 43.18 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -17022,7 +17158,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R79")
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -17040,7 +17176,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e546ce1b-f2e2-4cb4-bfb3-faa5f799898a")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR091"
 			(at 154.94 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -17100,7 +17236,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR010")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -17118,7 +17254,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ee5aaaa6-7e91-4f71-983f-b18d3d1dda51")
-		(property "Reference" "C9"
+		(property "Reference" "C35"
 			(at 123.19 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17140,7 +17276,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 125.73 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -17182,7 +17318,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C9")
+					(reference "C35")
 					(unit 1)
 				)
 			)
@@ -17201,7 +17337,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ef16d296-8f91-45b9-8cee-1db585517cd1")
-		(property "Reference" "R6"
+		(property "Reference" "R47"
 			(at 149.86 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17221,7 +17357,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 149.86 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -17263,7 +17399,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R6")
+					(reference "R47")
 					(unit 1)
 				)
 			)
@@ -17281,7 +17417,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f0af8771-59ec-4678-968b-de81bdfe2280")
-		(property "Reference" "R82"
+		(property "Reference" "R27"
 			(at 58.42 114.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17303,7 +17439,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 55.88 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -17345,7 +17481,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R82")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -17364,7 +17500,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f1b939e9-8c2b-4a8c-9fac-434f78b5a709")
-		(property "Reference" "R74"
+		(property "Reference" "R50"
 			(at 149.86 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17384,7 +17520,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 149.86 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -17426,7 +17562,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R74")
+					(reference "R50")
 					(unit 1)
 				)
 			)
@@ -17444,7 +17580,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f1d4fcd4-4b86-48a9-9917-3603893e9447")
-		(property "Reference" "R19"
+		(property "Reference" "R18"
 			(at 43.18 85.09 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17464,7 +17600,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 43.18 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -17506,7 +17642,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R19")
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -17523,7 +17659,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5d1f36e-fbe4-4631-93a0-5a60ba4e6c59")
-		(property "Reference" "U4"
+		(property "Reference" "U6"
 			(at 138.938 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17543,7 +17679,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 135.89 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -17621,7 +17757,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U4")
+					(reference "U6")
 					(unit 3)
 				)
 			)
@@ -17639,7 +17775,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f729a622-cac3-48b6-9632-371ed1138296")
-		(property "Reference" "D31"
+		(property "Reference" "D17"
 			(at 46.99 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17704,7 +17840,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "D31")
+					(reference "D17")
 					(unit 1)
 				)
 			)
@@ -17722,7 +17858,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f786f1c9-d2a5-4c56-a672-7a1ee1fb3365")
-		(property "Reference" "C17"
+		(property "Reference" "C37"
 			(at 123.952 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17744,7 +17880,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 125.73 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -17786,7 +17922,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C17")
+					(reference "C37")
 					(unit 1)
 				)
 			)
@@ -17804,7 +17940,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fb6bcde1-e6c5-4e45-bf33-35de969d5523")
-		(property "Reference" "R18"
+		(property "Reference" "R22"
 			(at 57.15 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17826,7 +17962,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 54.61 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -17868,7 +18004,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R18")
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -17885,7 +18021,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fc288b43-b153-4ba1-9ef1-5ddf4bff9594")
-		(property "Reference" "U21"
+		(property "Reference" "U7"
 			(at 138.938 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17905,7 +18041,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 135.89 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -17983,7 +18119,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "U21")
+					(reference "U7")
 					(unit 3)
 				)
 			)
@@ -18001,7 +18137,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fd244b86-4a9a-45a6-931e-dc217f78d661")
-		(property "Reference" "C16"
+		(property "Reference" "C36"
 			(at 123.19 132.0799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18023,7 +18159,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 125.73 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -18065,7 +18201,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "C16")
+					(reference "C36")
 					(unit 1)
 				)
 			)
@@ -18084,7 +18220,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fe04c34c-6c82-4eec-8984-840c8effc13c")
-		(property "Reference" "R66"
+		(property "Reference" "R35"
 			(at 114.3 139.7 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18104,7 +18240,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 114.3 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -18146,14 +18282,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "R66")
+					(reference "R35")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
+		(lib_id "power:+3.3V")
 		(at 39.37 160.02 180)
 		(unit 1)
 		(body_style 1)
@@ -18164,7 +18300,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ff36ac1e-6026-4494-be98-2de1cc41a1a4")
-		(property "Reference" "#PWR0111"
+		(property "Reference" "#PWR064"
 			(at 39.37 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -18175,7 +18311,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "+3.3V"
 			(at 39.37 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18224,7 +18360,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/019b2fd2-82bb-4be5-a265-aea7ab08fb1d"
-					(reference "#PWR0111")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)

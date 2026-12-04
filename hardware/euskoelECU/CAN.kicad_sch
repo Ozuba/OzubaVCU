@@ -2190,7 +2190,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "01199e12-0825-4de4-9046-5710de974596")
-		(property "Reference" "C60"
+		(property "Reference" "C48"
 			(at 163.83 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2252,15 +2252,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C64")
+					(reference "C56")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "C60")
+					(reference "C48")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "C62")
+					(reference "C52")
 					(unit 1)
 				)
 			)
@@ -2278,7 +2278,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "03b5d6b2-508c-4774-baea-69c80dc556cc")
-		(property "Reference" "R51"
+		(property "Reference" "R62"
 			(at 181.61 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2342,15 +2342,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "R55")
+					(reference "R66")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "R51")
+					(reference "R62")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "R53")
+					(reference "R64")
 					(unit 1)
 				)
 			)
@@ -2368,7 +2368,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0c86a0c7-2398-4fcb-b16c-0929da984c67")
-		(property "Reference" "C73"
+		(property "Reference" "C47"
 			(at 65.532 99.314 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2432,15 +2432,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C75")
+					(reference "C55")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "C73")
+					(reference "C47")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "C74")
+					(reference "C51")
 					(unit 1)
 				)
 			)
@@ -2459,7 +2459,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0f79529f-ee59-4c43-8a6c-8d18f70fbc44")
-		(property "Reference" "#PWR0296"
+		(property "Reference" "#PWR0102"
 			(at 73.66 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -2519,15 +2519,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0298")
+					(reference "#PWR0118")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR0296")
+					(reference "#PWR0102")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR0297")
+					(reference "#PWR0110")
 					(unit 1)
 				)
 			)
@@ -2545,7 +2545,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1757fc6a-6c37-40dc-9f74-bfa53535ae1d")
-		(property "Reference" "U2"
+		(property "Reference" "U12"
 			(at 97.79 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2658,15 +2658,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "U6")
+					(reference "U16")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "U2")
+					(reference "U12")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "U5")
+					(reference "U14")
 					(unit 1)
 				)
 			)
@@ -2777,7 +2777,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4d69644e-f564-4509-8c96-53be728a9d4d")
-		(property "Reference" "#PWR0265"
+		(property "Reference" "#PWR0103"
 			(at 81.28 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -2838,15 +2838,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0283")
+					(reference "#PWR0119")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR0265")
+					(reference "#PWR0103")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR0273")
+					(reference "#PWR0111")
 					(unit 1)
 				)
 			)
@@ -2864,7 +2864,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "580b9348-3da0-4429-b866-6a8a78086127")
-		(property "Reference" "U18"
+		(property "Reference" "U13"
 			(at 139.7 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2965,15 +2965,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "U20")
+					(reference "U17")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "U18")
+					(reference "U13")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "U19")
+					(reference "U15")
 					(unit 1)
 				)
 			)
@@ -2991,7 +2991,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "585435b7-fe67-4106-bf3a-49c5495950cc")
-		(property "Reference" "#PWR086"
+		(property "Reference" "#PWR0101"
 			(at 74.93 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -3052,15 +3052,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR088")
+					(reference "#PWR0117")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR086")
+					(reference "#PWR0101")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR087")
+					(reference "#PWR0109")
 					(unit 1)
 				)
 			)
@@ -3078,7 +3078,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "593d79bc-9ccd-4500-bc1d-49ef56b73c2b")
-		(property "Reference" "#PWR0266"
+		(property "Reference" "#PWR0108"
 			(at 219.71 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3139,15 +3139,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0295")
+					(reference "#PWR0124")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR0266")
+					(reference "#PWR0108")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR0282")
+					(reference "#PWR0116")
 					(unit 1)
 				)
 			)
@@ -3164,7 +3164,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "783f43b5-6a3d-47e2-af03-ed7790523aa0")
-		(property "Reference" "D38"
+		(property "Reference" "D31"
 			(at 210.058 100.584 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3232,15 +3232,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "D40")
+					(reference "D33")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "D38")
+					(reference "D31")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "D39")
+					(reference "D32")
 					(unit 1)
 				)
 			)
@@ -3258,7 +3258,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7c6809b3-2dd4-4e5b-8638-68d78cb9f52a")
-		(property "Reference" "#PWR0268"
+		(property "Reference" "#PWR0106"
 			(at 179.07 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -3318,15 +3318,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0293")
+					(reference "#PWR0122")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR0268")
+					(reference "#PWR0106")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR0280")
+					(reference "#PWR0114")
 					(unit 1)
 				)
 			)
@@ -3344,7 +3344,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "81d9cdaa-c1e7-4629-abb8-0cc23cc4efba")
-		(property "Reference" "R50"
+		(property "Reference" "R61"
 			(at 181.61 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3408,15 +3408,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "R54")
+					(reference "R65")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "R50")
+					(reference "R61")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "R52")
+					(reference "R63")
 					(unit 1)
 				)
 			)
@@ -3434,7 +3434,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "90a5f5ae-97c9-4361-970f-f1ac119bc759")
-		(property "Reference" "C67"
+		(property "Reference" "C49"
 			(at 182.88 83.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3498,15 +3498,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C71")
+					(reference "C57")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "C67")
+					(reference "C49")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "C69")
+					(reference "C53")
 					(unit 1)
 				)
 			)
@@ -3524,7 +3524,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "aeba4fbb-8b48-4f5a-952e-fdc7570766cb")
-		(property "Reference" "C68"
+		(property "Reference" "C50"
 			(at 182.88 121.9199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3588,15 +3588,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C72")
+					(reference "C58")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "C68")
+					(reference "C50")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "C70")
+					(reference "C54")
 					(unit 1)
 				)
 			)
@@ -3613,7 +3613,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b267695d-adba-4300-a912-c57ba58b552f")
-		(property "Reference" "#PWR0267"
+		(property "Reference" "#PWR0105"
 			(at 153.67 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -3674,15 +3674,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0289")
+					(reference "#PWR0121")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR0267")
+					(reference "#PWR0105")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR0279")
+					(reference "#PWR0113")
 					(unit 1)
 				)
 			)
@@ -3700,7 +3700,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b4daf940-fe38-45fa-bc42-902600f26606")
-		(property "Reference" "#PWR0269"
+		(property "Reference" "#PWR0107"
 			(at 179.07 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3760,15 +3760,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0294")
+					(reference "#PWR0123")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR0269")
+					(reference "#PWR0107")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR0281")
+					(reference "#PWR0115")
 					(unit 1)
 				)
 			)
@@ -3786,7 +3786,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fb80c836-a03e-417c-8f45-1e2ef22e9af1")
-		(property "Reference" "#PWR089"
+		(property "Reference" "#PWR0104"
 			(at 104.14 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -3847,15 +3847,15 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR091")
+					(reference "#PWR0120")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "#PWR089")
+					(reference "#PWR0104")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "#PWR090")
+					(reference "#PWR0112")
 					(unit 1)
 				)
 			)

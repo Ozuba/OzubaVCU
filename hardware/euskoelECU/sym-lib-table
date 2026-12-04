@@ -2,4 +2,5 @@
 	(version 7)
 	(lib (name "JLCImport") (type "KiCad") (uri "${KIPRJMOD}/JLCImport.kicad_sym") (options "") (descr ""))
 	(lib (name "Supercap") (type "KiCad") (uri "${KIPRJMOD}/libraries/KW-5R5C104-R/KiCad") (options "") (descr ""))
+	(lib (name "DIODO_GPS") (type "KiCad") (uri "${KIPRJMOD}/libraries/ESD9101/ESD9101P2T5G.kicad_sym") (options "") (descr "ESD9101P2T5G"))
 )

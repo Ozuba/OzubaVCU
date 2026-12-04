@@ -1,4 +1,6 @@
 (fp_lib_table
   (version 7)
   (lib (name "JLCImport")(type "KiCad")(uri "${KIPRJMOD}/JLCImport.pretty")(options "")(descr ""))
+  (lib (name "ESD9101")(type "KiCad")(uri "${KIPRJMOD}/libraries/ESD9101")(options "")(descr "ONsemi ESD9101 (GPS RF ESD)"))
+  (lib (name "KW5R5C104R")(type "KiCad")(uri "${KIPRJMOD}/libraries/KW-5R5C104-R/KiCad")(options "")(descr "KW-5R5C104-R supercap"))
 )

@@ -665,7 +665,7 @@
         "uuid": "3397f8d0-252d-4001-b6d6-47cdaea6328a"
       }
     ],
-    "used_designators": "#FLG5,#PWR1-135,#PWR137-138,#PWR143-153,#PWR263-298,C1-77,C86-88,D1-34,D38-40,F1,FB1,FL1-3,IC8-10,J1-3,J5-6,JP1-3,L1-3,P1,Q1,R1-91,RF1-2,RLY1,RN1-2,SW1-2,TP1-4,U1-22,USBC1,X1,Y1-2",
+    "used_designators": "#FLG1,#FLG5,#PWR1-164,#PWR166,#PWR263-298,C1-77,C86-88,D1-40,F1,FB1,FL1-3,IC8-10,J1-3,J5-6,JP1-3,L1-3,P1,Q1,R1-91,RF1-2,RLY1,RN1-2,SW1-2,TP1-4,U1-22,USBC1,X1,Y1-2",
     "variants": []
   },
   "sheets": [

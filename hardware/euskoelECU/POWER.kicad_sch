@@ -160,6 +160,183 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794) (xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C_Small"
 			(pin_numbers
 				(hide yes)
@@ -808,6 +985,171 @@
 				(pin passive line
 					(at 0 -2.54 90)
 					(length 0.508)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Polyfuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Polyfuse"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Polyfuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
 					(name ""
 						(effects
 							(font
@@ -5010,7 +5352,7 @@
 		)
 		(uuid "e92342ef-d8b1-489f-9477-f7f97fb714c7")
 	)
-	(hierarchical_label "v_bat_meas"
+	(hierarchical_label "V_BAT_MEAS"
 		(shape input)
 		(at 266.7 82.55 0)
 		(effects
@@ -5022,7 +5364,7 @@
 		(uuid "12789189-4781-4aaf-97ba-dd23560e4afa")
 	)
 	(symbol
-		(lib_id "Device:C")
+		(lib_id "Device:C_Polarized")
 		(at 76.2 69.85 0)
 		(unit 1)
 		(body_style 1)
@@ -5033,7 +5375,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "00a3884f-9d7e-4ecc-b761-8444b1e94b38")
-		(property "Reference" "C35"
+		(property "Reference" "C62"
 			(at 80.01 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5044,7 +5386,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u"
+		(property "Value" "22u/63V"
 			(at 80.01 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5055,7 +5397,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
 			(at 77.1652 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -5077,7 +5419,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Polarized capacitor, aluminium electrolytic"
 			(at 76.2 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -5097,7 +5439,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C35")
+					(reference "C62")
 					(unit 1)
 				)
 			)
@@ -5114,7 +5456,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "03b47cbc-747a-4727-93d9-0ee9e8a4f0e2")
-		(property "Reference" "R37"
+		(property "Reference" "R80"
 			(at 188.722 88.646 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5178,7 +5520,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R37")
+					(reference "R80")
 					(unit 1)
 				)
 			)
@@ -5196,7 +5538,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "06121453-7109-457b-ba99-e4a0286eb9be")
-		(property "Reference" "C53"
+		(property "Reference" "C67"
 			(at 132.08 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5258,7 +5600,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C53")
+					(reference "C67")
 					(unit 1)
 				)
 			)
@@ -5276,7 +5618,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "07d01c82-445b-427d-bd81-e10870462ecc")
-		(property "Reference" "R39"
+		(property "Reference" "R75"
 			(at 173.736 71.882 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5340,7 +5682,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R39")
+					(reference "R75")
 					(unit 1)
 				)
 			)
@@ -5358,7 +5700,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "083966ce-7186-4089-aab5-c8f1fd11e3e8")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR0136"
 			(at 59.69 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -5418,7 +5760,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR059")
+					(reference "#PWR0136")
 					(unit 1)
 				)
 			)
@@ -5436,7 +5778,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "128421d0-b134-4080-aec5-f135056c07eb")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR0145"
 			(at 193.04 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5496,7 +5838,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR064")
+					(reference "#PWR0145")
 					(unit 1)
 				)
 			)
@@ -5514,7 +5856,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1474404e-f134-4f54-89b9-b28cd619931a")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR0144"
 			(at 177.8 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -5575,7 +5917,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR066")
+					(reference "#PWR0144")
 					(unit 1)
 				)
 			)
@@ -5593,7 +5935,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "16717e88-8424-4f38-817e-6121822689ef")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR0131"
 			(at 43.18 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -5654,7 +5996,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR070")
+					(reference "#PWR0131")
 					(unit 1)
 				)
 			)
@@ -5671,7 +6013,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "19d9e19c-6b6d-42a5-a57c-dd792d950981")
-		(property "Reference" "D18"
+		(property "Reference" "D36"
 			(at 190.5 64.7701 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5768,7 +6110,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "D18")
+					(reference "D36")
 					(unit 1)
 				)
 			)
@@ -5786,7 +6128,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1c01abc8-4a9d-463d-8560-b7c778d65075")
-		(property "Reference" "C45"
+		(property "Reference" "C64"
 			(at 107.95 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5850,7 +6192,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C45")
+					(reference "C64")
 					(unit 1)
 				)
 			)
@@ -5868,7 +6210,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "22d6345d-635e-445b-92cc-e1ca82aa7aff")
-		(property "Reference" "R59"
+		(property "Reference" "R83"
 			(at 255.27 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5930,7 +6272,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R59")
+					(reference "R83")
 					(unit 1)
 				)
 			)
@@ -5948,7 +6290,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2c6a3133-2608-4240-90f7-15b69bdce890")
-		(property "Reference" "C47"
+		(property "Reference" "C65"
 			(at 120.65 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6012,7 +6354,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C47")
+					(reference "C65")
 					(unit 1)
 				)
 			)
@@ -6030,7 +6372,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2dbd170f-0fe0-4c5e-8ba7-dc34d1752fbc")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR0139"
 			(at 77.47 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -6091,7 +6433,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR071")
+					(reference "#PWR0139")
 					(unit 1)
 				)
 			)
@@ -6109,7 +6451,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2e2f8b41-da1a-44cc-b706-886105f5acf4")
-		(property "Reference" "#PWR084"
+		(property "Reference" "#PWR0148"
 			(at 243.84 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6169,7 +6511,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR084")
+					(reference "#PWR0148")
 					(unit 1)
 				)
 			)
@@ -6187,7 +6529,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3a32d08f-9520-46cf-bde5-b1c6709ef0f3")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR0133"
 			(at 50.8 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6247,7 +6589,85 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR073")
+					(reference "#PWR0133")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 153.67 55.88 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3bedabf4-4662-43ce-b6a1-fd656b347be8")
+		(property "Reference" "#PWR0164"
+			(at 153.67 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 153.67 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 153.67 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 153.67 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 153.67 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cd8ce6cd-12f6-4a7d-801b-bab33d9d9185")
+		)
+		(instances
+			(project "euskoelECU"
+				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
+					(reference "#PWR0164")
 					(unit 1)
 				)
 			)
@@ -6264,7 +6684,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3ddb1d07-ce9b-4c68-817c-25ea82656b78")
-		(property "Reference" "R32"
+		(property "Reference" "R73"
 			(at 129.54 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6328,7 +6748,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R32")
+					(reference "R73")
 					(unit 1)
 				)
 			)
@@ -6346,7 +6766,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4074724c-f937-4755-b465-8b97e4439b84")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR0146"
 			(at 203.2 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6406,7 +6826,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR065")
+					(reference "#PWR0146")
 					(unit 1)
 				)
 			)
@@ -6424,7 +6844,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "45f911c3-709d-46f6-8274-374ab36de90c")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR0147"
 			(at 212.09 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -6485,7 +6905,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR058")
+					(reference "#PWR0147")
 					(unit 1)
 				)
 			)
@@ -6502,7 +6922,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "46d96042-6110-4ec8-b1d3-01ba37596ba2")
-		(property "Reference" "C55"
+		(property "Reference" "C60"
 			(at 57.15 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6564,7 +6984,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C55")
+					(reference "C60")
 					(unit 1)
 				)
 			)
@@ -6581,7 +7001,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ccda5f1-9122-4c63-a43e-6832fa185bd3")
-		(property "Reference" "R38"
+		(property "Reference" "R76"
 			(at 173.736 77.978 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6645,14 +7065,14 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R38")
+					(reference "R76")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:Fuse")
+		(lib_id "Device:Polyfuse")
 		(at 48.26 63.5 90)
 		(unit 1)
 		(body_style 1)
@@ -6673,7 +7093,7 @@
 				)
 			)
 		)
-		(property "Value" "Fuse"
+		(property "Value" "0.75A/60V PTC"
 			(at 48.26 59.69 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6683,7 +7103,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
 			(at 48.26 65.278 90)
 			(hide yes)
 			(show_name no)
@@ -6705,7 +7125,40 @@
 				)
 			)
 		)
-		(property "Description" "Fuse"
+		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C48985874"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "LUTE"
+			(at 48.26 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "1812L075/60GR"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -6743,7 +7196,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4fcc7367-e378-431e-80bc-2af2d45e652f")
-		(property "Reference" "R58"
+		(property "Reference" "R82"
 			(at 246.38 86.3599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6807,7 +7260,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R58")
+					(reference "R82")
 					(unit 1)
 				)
 			)
@@ -6825,7 +7278,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "58b3d644-7ba9-47f4-914e-3056dd7d0872")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR0141"
 			(at 138.43 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -6885,7 +7338,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR068")
+					(reference "#PWR0141")
 					(unit 1)
 				)
 			)
@@ -6903,7 +7356,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5ba5f05f-e8b0-45fe-801a-5f9f85ba14d9")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR0135"
 			(at 59.69 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -6963,7 +7416,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR069")
+					(reference "#PWR0135")
 					(unit 1)
 				)
 			)
@@ -6981,7 +7434,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d2f107d-f4e9-4a9a-b0e0-b1cff5d4b05e")
-		(property "Reference" "C50"
+		(property "Reference" "C69"
 			(at 167.64 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7043,7 +7496,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C50")
+					(reference "C69")
 					(unit 1)
 				)
 			)
@@ -7061,7 +7514,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "626a9613-6e0b-4edc-946f-dff598cb8794")
-		(property "Reference" "D17"
+		(property "Reference" "D35"
 			(at 66.04 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7156,7 +7609,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "D17")
+					(reference "D35")
 					(unit 1)
 				)
 			)
@@ -7173,7 +7626,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "730862cb-6c1f-477e-b13b-26ff077e247d")
-		(property "Reference" "C49"
+		(property "Reference" "C68"
 			(at 154.94 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7235,7 +7688,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C49")
+					(reference "C68")
 					(unit 1)
 				)
 			)
@@ -7253,7 +7706,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "78ef2b13-b3cd-4b69-94a1-6c4904b8bb16")
-		(property "Reference" "C57"
+		(property "Reference" "C73"
 			(at 266.7 85.09 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7315,7 +7768,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C57")
+					(reference "C73")
 					(unit 1)
 				)
 			)
@@ -7332,7 +7785,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7faabba0-53e3-4468-8b07-aa4bf7c1d1b1")
-		(property "Reference" "R34"
+		(property "Reference" "R74"
 			(at 155.956 84.328 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7396,7 +7849,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R34")
+					(reference "R74")
 					(unit 1)
 				)
 			)
@@ -7414,7 +7867,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "87e15fc9-b260-4425-85a5-4ba4038cfe9d")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR0140"
 			(at 127 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -7474,7 +7927,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR063")
+					(reference "#PWR0140")
 					(unit 1)
 				)
 			)
@@ -7492,7 +7945,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8aa1964a-ee0f-488b-96ee-3fc7164c2037")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR0138"
 			(at 76.2 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7552,7 +8005,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR057")
+					(reference "#PWR0138")
 					(unit 1)
 				)
 			)
@@ -7569,7 +8022,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "925a48e3-0173-4506-ae8a-b432f28ba9aa")
-		(property "Reference" "R35"
+		(property "Reference" "R78"
 			(at 171.958 95.504 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7580,7 +8033,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "2k2"
+		(property "Value" "1k3"
 			(at 176.276 94.488 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7633,7 +8086,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R35")
+					(reference "R78")
 					(unit 1)
 				)
 			)
@@ -7651,7 +8104,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9690e077-6f7d-4e5f-bde2-ad0a193a4d1f")
-		(property "Reference" "C52"
+		(property "Reference" "C72"
 			(at 205.74 90.1699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7715,7 +8168,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C52")
+					(reference "C72")
 					(unit 1)
 				)
 			)
@@ -7733,7 +8186,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a32dd0a2-043f-4a84-9e0d-deb2fad4e9f7")
-		(property "Reference" "C41"
+		(property "Reference" "C63"
 			(at 99.06 68.5799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7797,7 +8250,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C41")
+					(reference "C63")
 					(unit 1)
 				)
 			)
@@ -7815,7 +8268,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a5a2342d-9484-4cd0-a04f-7d3d6fb43307")
-		(property "Reference" "U9"
+		(property "Reference" "U19"
 			(at 70.485 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7916,7 +8369,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "U9")
+					(reference "U19")
 					(unit 1)
 				)
 			)
@@ -7954,7 +8407,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Changjiang_FXL1365"
+		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA6045S"
 			(at 199.39 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -7965,7 +8418,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/lcsc/2310251551_Sunlord-SWPA6045S220MT_C83454.pdf"
 			(at 199.39 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -7977,6 +8430,39 @@
 			)
 		)
 		(property "Description" "Inductor, small symbol"
+			(at 199.39 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C83454"
+			(at 199.39 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Sunlord"
+			(at 199.39 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "SWPA6045S220MT"
 			(at 199.39 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -8014,7 +8500,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ad7f01bc-56d4-43ab-8772-6277187992e9")
-		(property "Reference" "C56"
+		(property "Reference" "C59"
 			(at 39.37 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8076,7 +8562,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C56")
+					(reference "C59")
 					(unit 1)
 				)
 			)
@@ -8094,7 +8580,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ad8d90ca-7c66-4a40-ab91-67c349b0aedd")
-		(property "Reference" "C51"
+		(property "Reference" "C71"
 			(at 198.12 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8156,7 +8642,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C51")
+					(reference "C71")
 					(unit 1)
 				)
 			)
@@ -8174,7 +8660,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ada23b1a-d251-483c-9e92-dc332f684642")
-		(property "Reference" "#PWR085"
+		(property "Reference" "#PWR0149"
 			(at 260.35 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8234,7 +8720,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR085")
+					(reference "#PWR0149")
 					(unit 1)
 				)
 			)
@@ -8252,7 +8738,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b28b046f-ad1a-437e-8557-19943e103b57")
-		(property "Reference" "C46"
+		(property "Reference" "C66"
 			(at 129.54 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8316,7 +8802,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C46")
+					(reference "C66")
 					(unit 1)
 				)
 			)
@@ -8333,7 +8819,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b43395e0-c876-439f-adc7-116238eeee8c")
-		(property "Reference" "R36"
+		(property "Reference" "R79"
 			(at 188.722 81.026 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8397,7 +8883,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R36")
+					(reference "R79")
 					(unit 1)
 				)
 			)
@@ -8415,7 +8901,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bd3769fb-9e35-4c45-9665-7c20f23223c0")
-		(property "Reference" "C48"
+		(property "Reference" "C70"
 			(at 181.61 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8479,7 +8965,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C48")
+					(reference "C70")
 					(unit 1)
 				)
 			)
@@ -8497,7 +8983,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c988706b-123d-433e-9c24-c426b71fbedf")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR0134"
 			(at 55.88 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8557,7 +9043,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR060")
+					(reference "#PWR0134")
 					(unit 1)
 				)
 			)
@@ -8575,7 +9061,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cc4ecc7a-5228-4ec9-95ce-4cfe372ee7b1")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR0132"
 			(at 48.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -8636,7 +9122,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR061")
+					(reference "#PWR0132")
 					(unit 1)
 				)
 			)
@@ -8653,7 +9139,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cc5c6343-c72e-4301-8b39-fa85927cc5a7")
-		(property "Reference" "D16"
+		(property "Reference" "D34"
 			(at 59.69 68.5799 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8750,7 +9236,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "D16")
+					(reference "D34")
 					(unit 1)
 				)
 			)
@@ -8768,7 +9254,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d0384443-cec7-459f-89eb-cbd9cc83c406")
-		(property "Reference" "#PWR072"
+		(property "Reference" "#PWR0137"
 			(at 73.66 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -8829,7 +9315,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR072")
+					(reference "#PWR0137")
 					(unit 1)
 				)
 			)
@@ -8846,7 +9332,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d2f5d22c-bab7-46bd-9504-dedbd6fb4317")
-		(property "Reference" "U11"
+		(property "Reference" "U20"
 			(at 146.558 53.594 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8986,7 +9472,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "U11")
+					(reference "U20")
 					(unit 1)
 				)
 			)
@@ -9004,7 +9490,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d33afdf5-093a-4911-b35a-471abc7ff073")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR0143"
 			(at 177.8 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9065,7 +9551,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR067")
+					(reference "#PWR0143")
 					(unit 1)
 				)
 			)
@@ -9083,7 +9569,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e41f533f-b48a-4a1a-a1ed-f76f9fb11093")
-		(property "Reference" "R57"
+		(property "Reference" "R81"
 			(at 246.38 76.1999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9147,7 +9633,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R57")
+					(reference "R81")
 					(unit 1)
 				)
 			)
@@ -9164,7 +9650,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e83e658f-7047-41e0-980c-aa292bf226a5")
-		(property "Reference" "R33"
+		(property "Reference" "R77"
 			(at 175.006 61.468 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9228,7 +9714,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "R33")
+					(reference "R77")
 					(unit 1)
 				)
 			)
@@ -9246,7 +9732,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "eb544856-68be-416b-97c8-d94bd185554e")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR0142"
 			(at 166.37 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9306,7 +9792,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "#PWR062")
+					(reference "#PWR0142")
 					(unit 1)
 				)
 			)
@@ -9324,7 +9810,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f175f3f7-4530-4265-9a97-968d122df45c")
-		(property "Reference" "L1"
+		(property "Reference" "L2"
 			(at 83.82 58.42 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9344,7 +9830,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA4030S"
 			(at 83.82 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -9386,7 +9872,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "L1")
+					(reference "L2")
 					(unit 1)
 				)
 			)
@@ -9404,7 +9890,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fa374abd-d908-4be3-b710-040ae7548dbf")
-		(property "Reference" "C54"
+		(property "Reference" "C61"
 			(at 64.77 116.84 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9466,7 +9952,7 @@
 		(instances
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/55bec712-02e4-480d-9d92-883b65c44114"
-					(reference "C54")
+					(reference "C61")
 					(unit 1)
 				)
 			)
