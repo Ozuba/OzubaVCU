@@ -1,474 +1,422 @@
 # euskoelECU — MCU pin assignment and connector pinout
 
-**MCU:** STM32G474VETx (LQFP100), U2 · **Harness connector:** JAE MX23A40NF1 (40 pins), U1
-**Sources:** STM32G474xB/xC/xE datasheet DS12288 Rev 6 (Table 12 pin definitions, Table 13 alternate functions) and the current KiCad netlist.
-**Status:** proposal. None of this is wired in the schematic yet; signals marked *new* need circuitry that doesn't exist yet (see §8).
+**MCU:** STM32F407VETx (LQFP100), U2 · **HSE:** X1, 16 MHz · **LSE:** U14, 32.768 kHz · **Harness connector:** JAE MX23A40NF1 (40 pins), U1
+
+Pin numbers and alternate functions come from the STM32F407xx datasheet (DS8626, LQFP100 pinout and alternate-function table). The `Net` column uses the hierarchical label names on the MCU sheet (e.g. `INS_SCK`, `RADIO_TX`, `CAN1_TX`). This revision is the **placement-driven remap**: each signal leaves U2 on the side that faces its destination on the PCB.
+
+### Placement this pinout is built for
+
+U2 is rotated 45°, so each side of pins faces a diagonal of the board:
+
+| U2 side | Pins | Faces | Destinations |
+|---|---|---|---|
+| NE | 76–100 | up-right | SD card, USB, IMU (U4), GPS (U5), safety heartbeat (U21) |
+| N corner + NW | 92–100, 1–7 | up / up-left | CAN1 transceiver (U3), low-side drivers (U8–U11), buck PGOOD (U20) |
+| NW | 8–25 | up-left / left | crystals, analog front end (U6/U7) |
+| SW | 26–50 | down-left | GPIO front end (R97…, D39…), internal ADC measurements |
+| SE | 51–75 | down-right | CAN2 transceiver (U17, via the S corner), LEDs, radio (U16), SWD |
+
+The pins along each side are ordered like their destinations, so fan-outs don't cross. For example, on the SE side the LED pins are nearest the S corner (they go down) and the radio pins are nearest the E corner (they go right). The one long run left is CAN2 (PB12–PB15 + PD8 → U17), about 35 mm. Keep it on an inner layer.
+
+### Design rules
+
+1. **Fixed-pin peripherals go first.** On the F407, SDIO, USB OTG_FS, SWD and the oscillators can only use one set of pins. SDIO takes PC8–PC12 and PD2.
+2. **Each peripheral instance has a single owner.** No two functions share a timer channel, a DMA stream or an EXTI line (see §3).
+3. **The 8 external analog inputs use ADC123 pins** (PA0–PA3, PC0–PC3), so ADC1, ADC2 or ADC3 can each convert any of them. They're interchangeable, so A1–A8 can be permuted freely if it helps routing.
+4. **Every harness digital channel is on a timer channel, and IO1–IO4 are also on ADC channels.** IO1–IO8 can each do input capture or PWM, IO1–IO4 can also be read as analog inputs, and each IO has its own EXTI line.
+5. **TIM2 (32-bit) is the INS timebase.** It captures the GPS PPS in hardware. The IMU is timestamped from its data-ready interrupt (reads TIM2 in the ISR) plus the ASM330's own FIFO timestamp (25 µs LSB).
+6. **The safety heartbeat stays on a plain GPIO.** It must be toggled by software. A timer PWM would keep running after the firmware hangs and the relay would never drop out.
 
 ---
 
-## 1. Design rules used
+## 1. MCU pins by subsystem
 
-1. **One peripheral instance per subsystem.** No bus or timer is shared between unrelated functions. The only shared bus is SPI3, used by the IMU and magnetometer, which belong to the same subsystem.
-2. **Analog stays analog.** The eight sensor inputs are on pins 15–22 and 28. Their package neighbours are other analog inputs or static/unused pins: no PWM, clock or UART edges next to an ADC pin. Fast-switching signals (PWM, SPI, UART, CAN) are on non-analog pins wherever possible.
-3. **Sensor ADCs are separate from monitoring ADCs.** ADC1/ADC2 sample only the external sensors (dual simultaneous mode is possible: APPS1 and APPS2 at the same instant). ADC3/4/5 sample supply and diagnostic voltages, so housekeeping never delays a pedal sample.
-4. **The digital inputs are as versatile as possible.** Each of IO1–IO8 is on a timer input-capture channel: TIM2 (32-bit) for IO1–4, TIM4 for IO5–8. So each one can measure frequency, period or duty (wheel speed, flow meter, PWM sensor) as well as act as an interrupt. Every IO has its own EXTI line. IO4–IO7 can also be read by an ADC.
-5. **The outputs are safe in hardware.** L1–L4 are on an advanced timer (TIM20) whose **break input is driven by the watchdog output**. If the watchdog trips, the timer forces all four gates off in hardware, with no firmware involved.
-6. **Reset-time behaviour is checked.** No CAN TX pin can be pulled dominant during reset. The heartbeat pin can't produce a spurious edge at boot. The USB-PD dead-battery pull-downs (PB4/PB6) only land on LED pins.
-7. **5 V tolerance.** All external signals reach the MCU through dividers, clamps or op-amps that run from 3.3 V. Some sensor and IO pins are `TT` (3.6 V tolerant, not 5 V tolerant); that's acceptable because of the BAV99 clamps and 3.3 V op-amp outputs, but **don't remove those protections**.
+### System / debug
+
+| Pin | Port | Net | Function |
+|---:|---|---|---|
+| 12 | PH0 | `HSE_IN` | OSC_IN (16 MHz) |
+| 13 | PH1 | `HSE_OUT` | OSC_OUT |
+| 8 | PC14 | `LSE_IN` | OSC32_IN, 32.768 kHz for the RTC |
+| 9 | PC15 | `LSE_OUT` | OSC32_OUT |
+| 14 | NRST | `NRST` | Reset |
+| 94 | BOOT0 | `BOOT0` | 10 k pull-down |
+| 37 | PB2 | — (BOOT1) | **Needs a 10 k pull-down (missing in the schematic, pin is marked no-connect).** With BOOT0 pressed, a floating BOOT1 can boot from SRAM instead of the system bootloader |
+| 72 | PA13 | `SWDIO` | SWDIO |
+| 76 | PA14 | `SWCLK` | SWCLK |
+| 6 | VBAT | `+3.3V_AON` | Backup domain |
+
+**SWO is not available**: PB3 is the IMU SPI clock. J1 pin 6 (SWO) is left unconnected. Use SEGGER RTT (or semihosting) over plain SWD for debug output. PB3/PB4 are JTAG pins after reset. SWD-only debugging leaves them free, so configure them as SPI1 at boot.
+
+Clock tree: 16 MHz HSE, PLLM = 8, PLLN = 168, PLLP = 2, PLLQ = 7. That gives SYSCLK 168 MHz, an exact 48 MHz for USB/SDIO, APB2 84 MHz and APB1 42 MHz.
+
+### USB (OTG_FS, device)
+
+| Pin | Port | Net | Function |
+|---:|---|---|---|
+| 70 | PA11 | `USB_D-` | OTG_FS_DM |
+| 71 | PA12 | `USB_D+` | OTG_FS_DP |
+| 87 | PD6 | `USB_VBUS_PRESENT` | GPIO input, **polled** (5 V-tolerant). EXTI6 belongs to IO1 |
+
+Keep OTG_FS VBUS sensing **disabled** (`vbus_sensing_enable = DISABLE`). The 100 k/100 k divider gives ≈2.5 V, too low for the hardware comparator on PA9.
+
+### SD card (SDIO, 4-bit)
+
+| Pin | Port | Net | Function |
+|---:|---|---|---|
+| 65 | PC8 | `SD_D0` | SDIO_D0 |
+| 66 | PC9 | `SD_D1` | SDIO_D1 |
+| 78 | PC10 | `SD_D2` | SDIO_D2 |
+| 79 | PC11 | `SD_D3` | SDIO_D3 |
+| 80 | PC12 | `SD_CK` | SDIO_CK |
+| 83 | PD2 | `SD_CMD` | SDIO_CMD |
+| 84 | PD3 | `SD_DETECT` | GPIO input, EXTI3 (card-detect switch to GND) |
+
+### CAN (bxCAN, classic CAN 2.0B)
+
+| Pin | Port | Net | Function |
+|---:|---|---|---|
+| 95 | PB8 | `CAN1_RX` | CAN1_RX |
+| 96 | PB9 | `CAN1_TX` | CAN1_TX |
+| 98 | PE1 | `CAN1_STB_N` | GPIO out, push-pull |
+| 2 | PE3 | `CAN1_EN` | GPIO out, push-pull |
+| 97 | PE0 | `CAN1_ERR_N` | GPIO in, **polled** (EXTI0 belongs to IO3) |
+| 51 | PB12 | `CAN2_RX` | CAN2_RX |
+| 52 | PB13 | `CAN2_TX` | CAN2_TX |
+| 53 | PB14 | `CAN2_STB_N` | GPIO out, push-pull |
+| 54 | PB15 | `CAN2_EN` | GPIO out, push-pull |
+| 55 | PD8 | `CAN2_ERR_N` | GPIO in, EXTI8 |
+
+The F407 has **no CAN-FD** and only two CANs. CAN2 is a slave of CAN1: keep the CAN1 clock enabled and split the 28 filter banks (`SlaveStartFilterBank`).
+
+None of the STB_N/EN pins is pulled high at reset (all are plain PB/PE GPIOs, floating input after reset). The TJA1043 internal pull-downs therefore hold the transceivers in Standby with INH high while the MCU boots.
+
+**TJA1043 mode control** (per transceiver):
+
+| STB_N | EN | Mode | INH |
+|:-:|:-:|---|---|
+| 1 | 1 | Normal | high |
+| 1 | 0 | Listen-only (use it for RTC-timed wake-ups so the ECU doesn't wake the vehicle bus) | high |
+| 0 | 0 | Standby (bus wake-up armed) | high |
+| 0 | 1 | Go-to-sleep → Sleep | **floating** → buck can turn off |
+
+INH of each transceiver goes to `CAN1_WAKE` / `CAN2_WAKE` on the POWER sheet (diode-OR on the buck EN, together with KL15 and `RTC_WAKE`). To power down, put **both** transceivers in Go-to-sleep. ERR_N flags a bus fault in Normal mode and the wake-up source after a wake-up. Read it at boot and poll it periodically.
+
+### INS (ASM330LHH on SPI1, NEO-M9N on USART1)
+
+| Pin | Port | Net | Function |
+|---:|---|---|---|
+| 89 | PB3 | `INS_SCK` | SPI1_SCK (AF5, APB2, up to 10 MHz for the ASM330) |
+| 90 | PB4 | `INS_MISO` | SPI1_MISO |
+| 91 | PB5 | `INS_MOSI` | SPI1_MOSI |
+| 88 | PD7 | `INS_CS` | GPIO output (software NSS) |
+| 85 | PD4 | `INS_IMU_INT` | GPIO in, EXTI4 (ISR latches TIM2->CNT) |
+| 77 | PA15 | `INS_GPS_TPS` | **TIM2_CH1** input capture of the PPS |
+| 67 | PA8 | `INS_GPS_EXTINT` | GPIO output (time-mark / wake pulse to the GPS) |
+| 68 | PA9 | `INS_RX` | USART1_TX → GPS RXD |
+| 69 | PA10 | `INS_TX` | USART1_RX ← GPS TXD |
+
+TIM2 runs free as a 32-bit counter (84 MHz or prescaled to 1 MHz). The PPS is captured in hardware, and that disciplines the TIM2 ↔ GPS-time relation. IMU samples are timestamped in the EXTI4 ISR and refined with the ASM330 FIFO timestamps. The GPS records the exact GNSS time of each EXTINT edge itself, so EXTINT doesn't need a timer output.
+
+*If hardware IMU capture is wanted later:* PB10 (TIM2_CH3) is free. Route `INS_IMU_INT` there instead, at the cost of a ~30 mm run from the S corner.
+
+### Radio (RAK3172 on USART6)
+
+| Pin | Port | Net | Function |
+|---:|---|---|---|
+| 63 | PC6 | `RADIO_TX` | USART6_TX → RAK3172 UART1_RX |
+| 64 | PC7 | `RADIO_RX` | USART6_RX ← RAK3172 UART1_TX |
+
+The RAK3172 STATUS output drives the radio LED (D4) directly; the MCU doesn't read it.
+
+**Open issue — radio reset:** `RADIO_RST` is not connected to the MCU. The MCU sheet has no label for it, and the RADIO sheet has no `RST` hierarchical label (the root-sheet `RST` pin on the RADIO sheet is unmatched). As drawn, a hung module can only be recovered by a power cycle. Recommended: put `RADIO_RST` back on **PD13** (open-drain, pin 60, next to the UART) and add the `RST` hierarchical label on the RADIO sheet's `NRST` net (R7 / SW3 / U16 pin 22).
+
+### IO — analog (A1–A8)
+
+All are on ADC123 channels. Triple-ADC simultaneous mode can convert three inputs at once.
+
+| Pin | Port | Net | ADC channel |
+|---:|---|---|---|
+| 23 | PA0 | `A1` | ADC123_IN0 |
+| 24 | PA1 | `A2` | ADC123_IN1 |
+| 25 | PA2 | `A3` | ADC123_IN2 |
+| 26 | PA3 | `A4` | ADC123_IN3 |
+| 15 | PC0 | `A5` | ADC123_IN10 |
+| 16 | PC1 | `A6` | ADC123_IN11 |
+| 17 | PC2 | `A7` | ADC123_IN12 |
+| 18 | PC3 | `A8` | ADC123_IN13 |
+
+### IO — digital (IO1–IO8)
+
+| Pin | Port | Net | Timer | ADC | EXTI |
+|---:|---|---|---|---|---|
+| 31 | PA6 | `IO1` | TIM3_CH1 (alt TIM13_CH1) | ADC12_IN6 | 6 |
+| 32 | PA7 | `IO2` | TIM3_CH2 (alt TIM14_CH1) | ADC12_IN7 | 7 |
+| 35 | PB0 | `IO3` | TIM3_CH3 | ADC12_IN8 | 0 |
+| 36 | PB1 | `IO4` | TIM3_CH4 | ADC12_IN9 | 1 |
+| 40 | PE9 | `IO5` | TIM1_CH1 | — | 9 |
+| 42 | PE11 | `IO6` | TIM1_CH2 | — | 11 |
+| 44 | PE13 | `IO7` | TIM1_CH3 | — | 13 |
+| 45 | PE14 | `IO8` | TIM1_CH4 | — | 14 |
+
+- **Quadrature encoder** inputs are IO1/IO2 (TIM3) and IO5/IO6 (TIM1). STM32 encoder mode only uses CH1/CH2.
+- **IO1–IO4 are not 5 V-tolerant** (analog-capable pins). The input clamp (BAV99) must go to 3.3 V. The 10 k series resistor limits the injected current.
+- The 10 k / 10 nF front end (τ ≈ 100 µs) doubles as the anti-alias filter when IO1–IO4 are used as analog inputs.
+
+### IO — low-side gates (L1–L4)
+
+| Pin | Port | Net | Timer |
+|---:|---|---|---|
+| 92 | PB6 | `L1` | TIM4_CH1 |
+| 93 | PB7 | `L2` | TIM4_CH2 |
+| 4 | PE5 | `L3` | TIM9_CH1 |
+| 5 | PE6 | `L4` | TIM9_CH2 |
+
+The gates are now on the N corner, which faces the drivers. Run TIM4 and TIM9 at the same frequency. For a hardware-synchronous start, slave both to the same trigger: TIM4 ITR1 and TIM9 ITR0 are both TIM2. TIM1_BKIN is no longer used for these outputs. The safety relay is the hardware shut-off path.
+
+### Power / safety
+
+| Pin | Port | Net | Function |
+|---:|---|---|---|
+| 86 | PD5 | `HEARTBEAT` | **Plain GPIO**, toggled by software (never a timer PWM). Goes north to U21 |
+| 1 | PE2 | `PGOOD` | GPIO input, EXTI2. L7987 PGOOD is open-drain and the net has **no pull-up**: enable the PE2 internal pull-up or add 10 k to `+3.3V` |
+| 33 | PC4 | `V_BAT_MEAS` | ADC12_IN14 |
+| 34 | PC5 | `KL15_SENSE` | ADC12_IN15 + GPIO in, EXTI5. **Needs a divider from KL15; PC5 isn't 5 V-tolerant** |
+| 7 | PC13 | `RTC_WAKE` | RTC alarm output (RTC_AF1), only possible pin, backup domain |
+
+### LEDs
+
+| Pin | Port | Net |
+|---:|---|---|
+| 56 | PD9 | `STATUS_LED` |
+| 57 | PD10 | `HEART_LED` |
+| 58 | PD11 | `RADIO_LED`: **orphan**. The root sheet no longer has this pin (D4 is driven by the radio). Remove the label and mark PD11 spare |
+
+### Spare pins
+
+The harness connector has free pins (13, 14, 19, 20, 21, 27). The spares marked ★ are the best candidates to bring out for extra external functions.
+
+| Pin | Port | Best use |
+|---:|---|---|
+| 29 | PA4 | ★ DAC_OUT1 / ADC12_IN4 (freed: relay-voltage measurement removed) |
+| 30 | PA5 | ★ DAC_OUT2 / ADC12_IN5 (analog out or another analog in) |
+| 59 | PD12 | GPIO, EXTI12 |
+| 60 | PD13 | GPIO (reserved for `RADIO_RST`, see Radio) |
+| 61 | PD14 | ★ TIM4_CH3 (PWM / capture) |
+| 62 | PD15 | ★ TIM4_CH4 (PWM / capture) |
+| 47 | PB10 | I2C2_SCL / USART3_TX / TIM2_CH3 (IMU capture alternative) |
+| 48 | PB11 | I2C2_SDA / USART3_RX / TIM2_CH4 |
+| 81 | PD0 | GPIO |
+| 82 | PD1 | GPIO |
+| 3 | PE4 | GPIO |
+| 38 | PE7 | GPIO (TIM1_ETR) |
+| 39 | PE8 | GPIO |
+| 41 | PE10 | GPIO |
+| 43 | PE12 | GPIO |
+| 46 | PE15 | GPIO |
+| 37 | PB2 | GPIO after boot (BOOT1, keep the pull-down) |
 
 ---
 
-## 2. Pin allocation by subsystem
+## 2. Full LQFP100 pin table
 
-Pin = LQFP100 pin number. "Schematic net" is the existing net name; `*new*` means the net or circuit still has to be added.
-
-### System, debug, clocks
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 12 | PF0 | HSE_IN | OSC_IN | `/MCU/HSE_IN` |  |
-| 13 | PF1 | HSE_OUT | OSC_OUT | `/MCU/HSE_OUT` |  |
-| 76 | PA13 | SWDIO | SWDIO | `/MCU/SWGPIO` |  |
-| 77 | PA14 | SWCLK | SWCLK | `/MCU/SWCLK` |  |
-| 90 | PB3 | SWO | TRACESWO | `/MCU/SWO` |  |
-| 95 | PB8 | BOOT0 | BOOT0 | `/MCU/BOOT0` | PB8-BOOT0 pin |
-
-### USB
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 7 | PC13 | VBUS_PRESENT | GPIO | `/USB/VBUS_PRESENT` | input, polled (EXTI13 shared with IO6) |
-| 72 | PA11 | USB_DM | USB_DM | `/USB/D-` |  |
-| 73 | PA12 | USB_DP | USB_DP | `/USB/D+` |  |
-
-### CAN
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 43 | PE12 | CAN_SILENT | GPIO | `*new* (U12/U14/U16 pin 8)` | shared TJA1051 S (all 3) |
-| 52 | PB13 | CAN2_TX | FDCAN2_TX | `/CAN2/CAN_TX` |  |
-| 69 | PA8 | CAN3_RX | FDCAN3_RX | `/CAN3/CAN_RX` |  |
-| 78 | PA15 | CAN3_TX | FDCAN3_TX | `/CAN3/CAN_TX` |  |
-| 82 | PD0 | CAN1_RX | FDCAN1_RX | `/CAN1/CAN_RX` |  |
-| 83 | PD1 | CAN1_TX | FDCAN1_TX | `/CAN1/CAN_TX` |  |
-| 92 | PB5 | CAN2_RX | FDCAN2_RX | `/CAN2/CAN_RX` |  |
-
-### INS (IMU + magnetometer + GNSS)
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 5 | PE6 | MAG_DRDY | GPIO | `*new* (magnetometer)` | EXTI6 |
-| 32 | PB0 | GPS_EXTINT | GPIO | `/INS/GPS_EXTINT` |  |
-| 34 | PB2 | GPS_RESET_N | GPIO | `*new* (U5 RESET_N)` | open-drain |
-| 51 | PB12 | IMU_CS | GPIO | `/INS/CS` |  |
-| 54 | PB15 | MAG_CS | GPIO | `*new* (magnetometer)` |  |
-| 70 | PA9 | GPS_RXD (MCU TX) | USART1_TX | `/INS/RX` |  |
-| 71 | PA10 | GPS_TXD (MCU RX) | USART1_RX | `/INS/TX` |  |
-| 79 | PC10 | INS_SCK | SPI3_SCK | `/INS/SCK` |  |
-| 80 | PC11 | INS_MISO | SPI3_MISO | `/INS/MISO` |  |
-| 81 | PC12 | INS_MOSI | SPI3_MOSI | `/INS/MOSI` |  |
-| 84 | PD2 | IMU_INT2 | GPIO | `*new* (U4 INT2)` | EXTI2 |
-| 96 | PB9 | GPS_TPS | TIM17_CH1 | `/INS/GPS_TPS` | input capture |
-| 97 | PE0 | IMU_INT1 | GPIO | `/INS/IMU_INT` | EXTI0 |
-
-### Radio links
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 29 | PA7 | RADIO_NRST | GPIO | `/RADIO/RST` | open-drain |
-| 55 | PD8 | ELRS_RX (MCU TX) | USART3_TX | `*new* (ELRS header)` |  |
-| 56 | PD9 | ELRS_TX (MCU RX) | USART3_RX | `*new* (ELRS header)` |  |
-| 87 | PD5 | RAK_RX (MCU TX) | USART2_TX | `/RADIO/RX` |  |
-| 88 | PD6 | RAK_TX (MCU RX) | USART2_RX | `/RADIO/TX` |  |
-
-### I²C
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 65 | PC6 | I2C_SCL | I2C4_SCL | `/EEPROM/SCL` |  |
-| 66 | PC7 | I2C_SDA | I2C4_SDA | `/EEPROM/SDA` |  |
-
-### Analog sensor inputs (ADC1/ADC2)
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 15 | PC0 | A3 | ADC12_IN6 | `/IO/A3` |  |
-| 16 | PC1 | A4 | ADC12_IN7 | `/IO/A4` |  |
-| 17 | PC2 | A5 | ADC12_IN8 | `/IO/A5` |  |
-| 18 | PC3 | A6 | ADC12_IN9 | `/IO/A6` |  |
-| 20 | PA0 | A1 | ADC12_IN1 | `/IO/A1` |  |
-| 21 | PA1 | A2 | ADC12_IN2 | `/IO/A2` |  |
-| 22 | PA2 | A7 | ADC1_IN3 | `/IO/A7` |  |
-| 28 | PA6 | A8 | ADC2_IN3 | `/IO/A8` |  |
-
-### Supply / safety monitoring (ADC3/4/5)
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 33 | PB1 | V_BAT_MEAS | ADC3_IN1 | `/POWER/V_BAT_MEAS` |  |
-| 38 | PE7 | RELAY_IN_MEAS | ADC3_IN4 | `/SAFETY/RELAY_V_MEAS` |  |
-| 39 | PE8 | LS1_FB | ADC345_IN6 | `*new* (LS1 drain divider)` |  |
-| 40 | PE9 | P5V_MEAS | ADC3_IN2 | `*new* (+5V divider)` |  |
-| 41 | PE10 | LS4_FB | ADC345_IN14 | `*new*` |  |
-| 42 | PE11 | BOARD_ID | ADC345_IN15 | `*new* (ID divider)` |  |
-| 44 | PE13 | RELAY_OUT_MEAS | ADC3_IN3 | `*new* (RELAY_OUT divider)` |  |
-| 45 | PE14 | SENS5V_A_MEAS | ADC4_IN1 | `*new*` |  |
-| 46 | PE15 | SENS5V_B_MEAS | ADC4_IN2 | `*new*` |  |
-| 57 | PD10 | LS2_FB | ADC345_IN7 | `*new*` |  |
-| 58 | PD11 | LS3_FB | ADC345_IN8 | `*new*` |  |
-
-### Low-side drivers (TIM20)
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 1 | PE2 | L1 | TIM20_CH1 | `/IO/L1` |  |
-| 2 | PE3 | L2 | TIM20_CH2 | `/IO/L2` |  |
-| 10 | PF9 | LS_BKIN | TIM20_BKIN | `*new* (U21 Q)` | from watchdog Q |
-| 67 | PC8 | L3 | TIM20_CH3 | `/IO/L3` |  |
-| 98 | PE1 | L4 | TIM20_CH4 | `/IO/L4` |  |
-
-### Digital inputs
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 50 | PB11 | IO4 | TIM2_CH4 | `/IO/IO4` | EXTI11; also ADC12_IN14 |
-| 59 | PD12 | IO5 | TIM4_CH1 | `/IO/IO5` | EXTI12; also ADC345_IN9 |
-| 60 | PD13 | IO6 | TIM4_CH2 | `/IO/IO6` | EXTI13; also ADC345_IN10 |
-| 61 | PD14 | IO7 | TIM4_CH3 | `/IO/IO7` | EXTI14; also ADC345_IN11 |
-| 62 | PD15 | IO8 | TIM4_CH4 | `/IO/IO8` | EXTI15 |
-| 85 | PD3 | IO1 | TIM2_CH1 | `/IO/IO1` | EXTI3 |
-| 86 | PD4 | IO2 | TIM2_CH2 | `/IO/IO2` | EXTI4 |
-| 89 | PD7 | IO3 | TIM2_CH3 | `/IO/IO3` | EXTI7 |
-
-### Safety chain
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 3 | PE4 | SAFE_TRIP_N | GPIO | `*new* (U21 #CLR + 10k pull-up)` | open-drain to #CLR |
-| 4 | PE5 | WDG_Q_FB | GPIO | `*new* (U21 Q)` | EXTI5 |
-| 30 | PC4 | HEARTBEAT | GPIO | `/SAFETY/HEARTBEAT` | software-toggled |
-| 47 | PB10 | ESTOP_SENSE | GPIO | `*new*` | EXTI10 |
-
-### Power management
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 25 | PA3 | SENS5V_B_EN | GPIO | `*new*` |  |
-| 31 | PC5 | SENS5V_A_EN | GPIO | `*new*` |  |
-| 68 | PC9 | PGOOD | GPIO | `/POWER/PGOOD` | input, internal pull-up |
-
-### LEDs and buzzer
-
-| Pin | Port | Signal | Function | Schematic net | Notes |
-|---:|---|---|---|---|---|
-| 53 | PB14 | RADIO_LED | GPIO | `/RADIO_LED` |  |
-| 91 | PB4 | HEART_LED | GPIO | `/HEART_LED` |  |
-| 93 | PB6 | STATUS_LED | GPIO | `/STATUS_LED` |  |
-| 94 | PB7 | BUZZER | TIM3_CH4 | `*new* (buzzer driver)` |  |
+| Pin | Port | Net | AF / mode |
+|---:|---|---|---|
+| 1 | PE2 | `PGOOD` | GPIO in, EXTI2 |
+| 2 | PE3 | `CAN1_EN` | GPIO out |
+| 3 | PE4 | — | spare |
+| 4 | PE5 | `L3` | TIM9_CH1 |
+| 5 | PE6 | `L4` | TIM9_CH2 |
+| 6 | VBAT | `+3.3V_AON` | |
+| 7 | PC13 | `RTC_WAKE` | RTC_AF1 (RTC alarm out) |
+| 8 | PC14 | `LSE_IN` | OSC32_IN |
+| 9 | PC15 | `LSE_OUT` | OSC32_OUT |
+| 10 | VSS | `GND` | |
+| 11 | VDD | `+3.3V` | |
+| 12 | PH0 | `HSE_IN` | OSC_IN |
+| 13 | PH1 | `HSE_OUT` | OSC_OUT |
+| 14 | NRST | `NRST` | |
+| 15 | PC0 | `A5` | ADC123_IN10 |
+| 16 | PC1 | `A6` | ADC123_IN11 |
+| 17 | PC2 | `A7` | ADC123_IN12 |
+| 18 | PC3 | `A8` | ADC123_IN13 |
+| 19 | VDD | `+3.3V` | |
+| 20 | VSSA | `GND` | |
+| 21 | VREF+ | `+3.3VADC` | |
+| 22 | VDDA | `+3.3VADC` | |
+| 23 | PA0 | `A1` | ADC123_IN0 |
+| 24 | PA1 | `A2` | ADC123_IN1 |
+| 25 | PA2 | `A3` | ADC123_IN2 |
+| 26 | PA3 | `A4` | ADC123_IN3 |
+| 27 | VSS | `GND` | |
+| 28 | VDD | `+3.3V` | |
+| 29 | PA4 | — | spare (DAC_OUT1 / ADC12_IN4) |
+| 30 | PA5 | — | spare (DAC_OUT2 / ADC12_IN5) |
+| 31 | PA6 | `IO1` | TIM3_CH1 / ADC12_IN6 |
+| 32 | PA7 | `IO2` | TIM3_CH2 / ADC12_IN7 |
+| 33 | PC4 | `V_BAT_MEAS` | ADC12_IN14 |
+| 34 | PC5 | `KL15_SENSE` | ADC12_IN15 / EXTI5 |
+| 35 | PB0 | `IO3` | TIM3_CH3 / ADC12_IN8 |
+| 36 | PB1 | `IO4` | TIM3_CH4 / ADC12_IN9 |
+| 37 | PB2 | — | BOOT1, pull-down |
+| 38 | PE7 | — | spare |
+| 39 | PE8 | — | spare |
+| 40 | PE9 | `IO5` | TIM1_CH1 |
+| 41 | PE10 | — | spare |
+| 42 | PE11 | `IO6` | TIM1_CH2 |
+| 43 | PE12 | — | spare |
+| 44 | PE13 | `IO7` | TIM1_CH3 |
+| 45 | PE14 | `IO8` | TIM1_CH4 |
+| 46 | PE15 | — | spare |
+| 47 | PB10 | — | spare (I2C2_SCL / USART3_TX / TIM2_CH3) |
+| 48 | PB11 | — | spare (I2C2_SDA / USART3_RX / TIM2_CH4) |
+| 49 | VCAP_1 | 2.2 µF → `GND` | |
+| 50 | VDD | `+3.3V` | |
+| 51 | PB12 | `CAN2_RX` | CAN2_RX |
+| 52 | PB13 | `CAN2_TX` | CAN2_TX |
+| 53 | PB14 | `CAN2_STB_N` | GPIO out |
+| 54 | PB15 | `CAN2_EN` | GPIO out |
+| 55 | PD8 | `CAN2_ERR_N` | GPIO in, EXTI8 |
+| 56 | PD9 | `STATUS_LED` | GPIO out |
+| 57 | PD10 | `HEART_LED` | GPIO out |
+| 58 | PD11 | `RADIO_LED` (orphan) | → spare |
+| 59 | PD12 | — | spare |
+| 60 | PD13 | — | reserved for `RADIO_RST` (OD) |
+| 61 | PD14 | — | spare (TIM4_CH3) |
+| 62 | PD15 | — | spare (TIM4_CH4) |
+| 63 | PC6 | `RADIO_TX` | USART6_TX |
+| 64 | PC7 | `RADIO_RX` | USART6_RX |
+| 65 | PC8 | `SD_D0` | SDIO_D0 |
+| 66 | PC9 | `SD_D1` | SDIO_D1 |
+| 67 | PA8 | `INS_GPS_EXTINT` | GPIO out |
+| 68 | PA9 | `INS_RX` | USART1_TX |
+| 69 | PA10 | `INS_TX` | USART1_RX |
+| 70 | PA11 | `USB_D-` | OTG_FS_DM |
+| 71 | PA12 | `USB_D+` | OTG_FS_DP |
+| 72 | PA13 | `SWDIO` | SWDIO |
+| 73 | VCAP_2 | 2.2 µF → `GND` | |
+| 74 | VSS | `GND` | |
+| 75 | VDD | `+3.3V` | |
+| 76 | PA14 | `SWCLK` | SWCLK |
+| 77 | PA15 | `INS_GPS_TPS` | TIM2_CH1 |
+| 78 | PC10 | `SD_D2` | SDIO_D2 |
+| 79 | PC11 | `SD_D3` | SDIO_D3 |
+| 80 | PC12 | `SD_CK` | SDIO_CK |
+| 81 | PD0 | — | spare |
+| 82 | PD1 | — | spare |
+| 83 | PD2 | `SD_CMD` | SDIO_CMD |
+| 84 | PD3 | `SD_DETECT` | GPIO in, EXTI3 |
+| 85 | PD4 | `INS_IMU_INT` | GPIO in, EXTI4 |
+| 86 | PD5 | `HEARTBEAT` | GPIO out |
+| 87 | PD6 | `USB_VBUS_PRESENT` | GPIO in (polled) |
+| 88 | PD7 | `INS_CS` | GPIO out |
+| 89 | PB3 | `INS_SCK` | SPI1_SCK |
+| 90 | PB4 | `INS_MISO` | SPI1_MISO |
+| 91 | PB5 | `INS_MOSI` | SPI1_MOSI |
+| 92 | PB6 | `L1` | TIM4_CH1 |
+| 93 | PB7 | `L2` | TIM4_CH2 |
+| 94 | BOOT0 | `BOOT0` | |
+| 95 | PB8 | `CAN1_RX` | CAN1_RX |
+| 96 | PB9 | `CAN1_TX` | CAN1_TX |
+| 97 | PE0 | `CAN1_ERR_N` | GPIO in (polled) |
+| 98 | PE1 | `CAN1_STB_N` | GPIO out |
+| 99 | VSS | `GND` | |
+| 100 | VDD | `+3.3V` | |
 
 ---
 
-## 3. Peripheral allocation
+## 3. Resource allocation (conflict check)
 
 ### Timers
 
-| Timer | Use | Pins | Why |
-|---|---|---|---|
-| TIM20 (advanced) | L1–L4 PWM (solenoid hold current, lamp dimming) + **BKIN** from watchdog | PE2, PE3, PC8, PE1, BKIN PF9 | Hardware break forces all gates off when the watchdog trips |
-| TIM2 (32-bit) | IO1–IO4 input capture | PD3, PD4, PD7, PB11 | 32 bits measures slow signals (wheel speed at walking pace) without overflow handling |
-| TIM4 | IO5–IO8 input capture | PD12–PD15 | Four channels on four adjacent pins |
-| TIM17 | GNSS PPS timestamp (input capture) | PB9 | Ties GNSS time to the MCU timebase for INS fusion |
-| TIM3 | Buzzer PWM (CH4) | PB7 | CH1–CH3 left free |
-| TIM6 | ADC1/2 trigger (TRGO, e.g. 1 kHz) | — | Deterministic sensor sampling |
-| TIM7 | Scheduler tick | — | |
-| **Free** | TIM1, TIM5 (32-bit), TIM8, TIM15, TIM16, HRTIM1, LPTIM1 | | For expansion |
-
-### ADCs
-
-| ADC | Role | Channels |
+| Timer | Width / bus | Owner |
 |---|---|---|
-| ADC1 + ADC2 | External sensors, dual regular-simultaneous mode, triggered by TIM6 | A1–A6 on `ADC12_INx` pins (either ADC can sample them), A7 = ADC1_IN3, A8 = ADC2_IN3 |
-| ADC3 | Power path | V_BAT, +5V, RELAY_IN, RELAY_OUT |
-| ADC4 | Sensor supplies | SENS5V_A, SENS5V_B |
-| ADC5 (or 4/5 via `ADC345` pins) | Output diagnostics + board ID | LS1–LS4 readback, BOARD_ID; internal VREFINT/temperature |
+| TIM1 | 16-bit, APB2 | IO5–IO8 (CH1–4) |
+| TIM2 | 32-bit, APB1 | INS timebase, PPS capture (CH1 on PA15) |
+| TIM3 | 16-bit, APB1 | IO1–IO4 (CH1–4) |
+| TIM4 | 16-bit, APB1 | L1/L2 (CH1/2); CH3/4 spare on PD14/PD15 |
+| TIM9 | 16-bit, APB2 | L3/L4 (CH1/2) |
+| TIM5 | 32-bit | free (no pins: PA0–3 are analog). Internal µs tick / scheduler |
+| TIM6 / TIM7 | basic | free: ADC trigger (TRGO) / RTOS tick |
+| TIM8 | advanced | free (no usable CH pins) |
+| TIM10–14 | 16-bit | free, internal use only |
 
-**Pedal plausibility:** put APPS1 on **A1 (PA0)** and APPS2 on **A2 (PA1)**. Sample A1 with ADC1 and A2 with ADC2 in dual mode: both values come from the same instant. They're also powered from **different sensor supplies** (see §5). Never let both ADCs convert the *same* `ADC12_INx` channel at the same time.
+### DMA2 (one owner per stream)
 
-### Communication
-
-| Peripheral | Use | Pins |
+| Stream | Channel | Request |
 |---|---|---|
-| FDCAN1 | CAN1 | PD0 RX / PD1 TX |
-| FDCAN2 | CAN2 | PB5 RX / PB13 TX |
-| FDCAN3 | CAN3 | PA8 RX / PA15 TX |
-| SPI3 | IMU (ASM330LHH) + magnetometer | PC10 SCK / PC11 MISO / PC12 MOSI |
-| USART1 | GNSS (NEO-M9N) | PA9 TX / PA10 RX |
-| USART2 | LoRa (RAK3172) | PD5 TX / PD6 RX |
-| USART3 | ELRS receiver (CRSF, 420 kbaud) | PD8 TX / PD9 RX |
-| I2C4 | EEPROM + expansion header (Fm+ capable pins) | PC6 SCL / PC7 SDA |
-| USB FS | Console / config / logging (CDC) | PA11 / PA12 |
+| S0 | 3 | SPI1_RX (IMU) |
+| S1 | 5 | USART6_RX (radio) |
+| S2 | 4 | USART1_RX (GPS) |
+| S3 | 4 | SDIO |
+| S4 | 0 | ADC1 (dual/triple mode: carries ADC2/ADC3 data too) |
+| S5 | 3 | SPI1_TX (IMU) |
+| S6 | 5 | USART6_TX (radio) |
+| S7 | 4 | USART1_TX (GPS) |
 
-**Not used and left free:** SPI1 (on PA4/PA5 via the expansion header), SPI2, SPI4, UART4/5, LPUART1, I2C1–3, SAI, QUADSPI, FMC, DACs (PA4/PA5).
+ADC2/ADC3 have no independent DMA stream left. Run them in dual/triple mode through the ADC1/common DMA.
 
-### EXTI lines (each interrupt source on its own line)
+### DMA1
 
-| EXTI | Source | | EXTI | Source |
-|---|---|---|---|---|
-| 0 | IMU_INT1 (PE0) | | 8 | free |
-| 1 | free | | 9 | free (PB9 uses timer capture, PC9 PGOOD polled) |
-| 2 | IMU_INT2 (PD2) | | 10 | ESTOP_SENSE (PB10) |
-| 3 | IO1 (PD3) | | 11 | IO4 (PB11) |
-| 4 | IO2 (PD4) | | 12 | IO5 (PD12) |
-| 5 | WDG_Q_FB (PE5) | | 13 | IO6 (PD13). VBUS_PRESENT (PC13) is polled |
-| 6 | MAG_DRDY (PE6) | | 14 | IO7 (PD14) |
-| 7 | IO3 (PD7) | | 15 | IO8 (PD15) |
+Free for an expansion USART3 (S1/S3 ch4) or I2C2 (S2/S7 ch7) on PB10/PB11.
 
-### DMA (DMAMUX, 16 channels available)
+### EXTI lines (one port per line)
 
-ADC1/2 (dual, 1 ch), ADC3, ADC4, ADC5, SPI3 RX/TX, USART1 RX/TX, USART2 RX/TX, USART3 RX/TX, I2C4 RX/TX: 15 channels, leaving 1 spare. If you run out, drop I2C4 DMA, since the EEPROM traffic is small.
-
----
-
-## 4. Full LQFP100 pin table
-
-| Pin | Port | I/O | Signal | Function | Group | Notes |
-|---:|---|---|---|---|---|---|
-| 1 | PE2 | FT | **L1** | TIM20_CH1 | LS |  |
-| 2 | PE3 | FT | **L2** | TIM20_CH2 | LS |  |
-| 3 | PE4 | FT | **SAFE_TRIP_N** | GPIO | SAFE | open-drain to #CLR |
-| 4 | PE5 | FT | **WDG_Q_FB** | GPIO | SAFE | EXTI5 |
-| 5 | PE6 | FT | **MAG_DRDY** | GPIO | INS | EXTI6 |
-| 6 | VBAT | — | VBAT | supply | PWR | |
-| 7 | PC13 | FT | **VBUS_PRESENT** | GPIO | USB | input, polled (EXTI13 shared with IO6) |
-| 8 | PC14 | FT | *reserved* | OSC32_IN | — | optional 32.768 kHz LSE (DNP) |
-| 9 | PC15 | FT | *reserved* | OSC32_OUT | — | optional 32.768 kHz LSE (DNP) |
-| 10 | PF9 | FT | **LS_BKIN** | TIM20_BKIN | LS | from watchdog Q |
-| 11 | PF10 | FT | *spare* | — | EXP | next to HSE_IN: static use only |
-| 12 | PF0 | FT_fa | **HSE_IN** | OSC_IN | SYS |  |
-| 13 | PF1 | FT_a | **HSE_OUT** | OSC_OUT | SYS |  |
-| 14 | PG10-NRST | — | **NRST** | NRST | SYS | SW1 + Tag-Connect |
-| 15 | PC0 | FT_a | **A3** | ADC12_IN6 | AIN |  |
-| 16 | PC1 | TT_a | **A4** | ADC12_IN7 | AIN |  |
-| 17 | PC2 | FT_a | **A5** | ADC12_IN8 | AIN |  |
-| 18 | PC3 | TT_a | **A6** | ADC12_IN9 | AIN |  |
-| 19 | PF2 | FT | *spare* | — | — | between analog inputs: leave unused or static |
-| 20 | PA0 | TT_a | **A1** | ADC12_IN1 | AIN |  |
-| 21 | PA1 | TT_a | **A2** | ADC12_IN2 | AIN |  |
-| 22 | PA2 | FT_a | **A7** | ADC1_IN3 | AIN |  |
-| 23 | VSS | — | VSS | supply | PWR | |
-| 24 | VDD | — | VDD | supply | PWR | |
-| 25 | PA3 | TT_a | **SENS5V_B_EN** | GPIO | PWR |  |
-| 26 | PA4 | TT_a | *spare* | DAC1_OUT1 / ADC2_IN17 / SPI1_NSS | EXP | expansion header |
-| 27 | PA5 | TT_a | *spare* | DAC1_OUT2 / ADC2_IN13 / SPI1_SCK | EXP | expansion header |
-| 28 | PA6 | TT_a | **A8** | ADC2_IN3 | AIN |  |
-| 29 | PA7 | TT_a | **RADIO_NRST** | GPIO | RADIO | open-drain |
-| 30 | PC4 | FT_fa | **HEARTBEAT** | GPIO | SAFE | software-toggled |
-| 31 | PC5 | TT_a | **SENS5V_A_EN** | GPIO | PWR |  |
-| 32 | PB0 | TT_a | **GPS_EXTINT** | GPIO | INS |  |
-| 33 | PB1 | TT_a | **V_BAT_MEAS** | ADC3_IN1 | MON |  |
-| 34 | PB2 | TT_a | **GPS_RESET_N** | GPIO | INS | open-drain |
-| 35 | VSSA | — | VSSA | supply | PWR | |
-| 36 | VREF+ | — | VREF+ | supply | PWR | |
-| 37 | VDDA | — | VDDA | supply | PWR | |
-| 38 | PE7 | TT_a | **RELAY_IN_MEAS** | ADC3_IN4 | MON |  |
-| 39 | PE8 | FT_a | **LS1_FB** | ADC345_IN6 | MON |  |
-| 40 | PE9 | FT_a | **P5V_MEAS** | ADC3_IN2 | MON |  |
-| 41 | PE10 | FT_a | **LS4_FB** | ADC345_IN14 | MON |  |
-| 42 | PE11 | FT_a | **BOARD_ID** | ADC345_IN15 | MON |  |
-| 43 | PE12 | FT_a | **CAN_SILENT** | GPIO | CAN | shared TJA1051 S (all 3) |
-| 44 | PE13 | FT_a | **RELAY_OUT_MEAS** | ADC3_IN3 | MON |  |
-| 45 | PE14 | FT_a | **SENS5V_A_MEAS** | ADC4_IN1 | MON |  |
-| 46 | PE15 | FT_a | **SENS5V_B_MEAS** | ADC4_IN2 | MON |  |
-| 47 | PB10 | TT_a | **ESTOP_SENSE** | GPIO | SAFE | EXTI10 |
-| 48 | VSS | — | VSS | supply | PWR | |
-| 49 | VDD | — | VDD | supply | PWR | |
-| 50 | PB11 | TT_a | **IO4** | TIM2_CH4 | IO | EXTI11 |
-| 51 | PB12 | TT_a | **IMU_CS** | GPIO | INS |  |
-| 52 | PB13 | TT_a | **CAN2_TX** | FDCAN2_TX | CAN |  |
-| 53 | PB14 | TT_a | **RADIO_LED** | GPIO | HMI |  |
-| 54 | PB15 | TT_a | **MAG_CS** | GPIO | INS |  |
-| 55 | PD8 | TT_a | **ELRS_RX (MCU TX)** | USART3_TX | RADIO |  |
-| 56 | PD9 | TT_a | **ELRS_TX (MCU RX)** | USART3_RX | RADIO |  |
-| 57 | PD10 | FT_a | **LS2_FB** | ADC345_IN7 | MON |  |
-| 58 | PD11 | TT_a | **LS3_FB** | ADC345_IN8 | MON |  |
-| 59 | PD12 | TT_a | **IO5** | TIM4_CH1 | IO | EXTI12 |
-| 60 | PD13 | FT_a | **IO6** | TIM4_CH2 | IO | EXTI13 |
-| 61 | PD14 | TT_a | **IO7** | TIM4_CH3 | IO | EXTI14 |
-| 62 | PD15 | FT_a | **IO8** | TIM4_CH4 | IO | EXTI15 |
-| 63 | VSS | — | VSS | supply | PWR | |
-| 64 | VDD | — | VDD | supply | PWR | |
-| 65 | PC6 | FT_f | **I2C_SCL** | I2C4_SCL | I2C |  |
-| 66 | PC7 | FT_f | **I2C_SDA** | I2C4_SDA | I2C |  |
-| 67 | PC8 | FT_f | **L3** | TIM20_CH3 | LS |  |
-| 68 | PC9 | FT_f | **PGOOD** | GPIO | PWR | input, internal pull-up |
-| 69 | PA8 | FT_a | **CAN3_RX** | FDCAN3_RX | CAN |  |
-| 70 | PA9 | FT_fda | **GPS_RXD (MCU TX)** | USART1_TX | INS |  |
-| 71 | PA10 | FT_fda | **GPS_TXD (MCU RX)** | USART1_RX | INS |  |
-| 72 | PA11 | FT_u | **USB_DM** | USB_DM | USB |  |
-| 73 | PA12 | FT_u | **USB_DP** | USB_DP | USB |  |
-| 74 | VSS | — | VSS | supply | PWR | |
-| 75 | VDD | — | VDD | supply | PWR | |
-| 76 | PA13 | FT_f | **SWDIO** | SWDIO | SYS |  |
-| 77 | PA14 | FT_f | **SWCLK** | SWCLK | SYS |  |
-| 78 | PA15 | FT_f | **CAN3_TX** | FDCAN3_TX | CAN |  |
-| 79 | PC10 | FT | **INS_SCK** | SPI3_SCK | INS |  |
-| 80 | PC11 | FT_f | **INS_MISO** | SPI3_MISO | INS |  |
-| 81 | PC12 | FT | **INS_MOSI** | SPI3_MOSI | INS |  |
-| 82 | PD0 | FT | **CAN1_RX** | FDCAN1_RX | CAN |  |
-| 83 | PD1 | FT | **CAN1_TX** | FDCAN1_TX | CAN |  |
-| 84 | PD2 | FT | **IMU_INT2** | GPIO | INS | EXTI2 |
-| 85 | PD3 | FT | **IO1** | TIM2_CH1 | IO | EXTI3 |
-| 86 | PD4 | FT | **IO2** | TIM2_CH2 | IO | EXTI4 |
-| 87 | PD5 | FT | **RAK_RX (MCU TX)** | USART2_TX | RADIO |  |
-| 88 | PD6 | FT | **RAK_TX (MCU RX)** | USART2_RX | RADIO |  |
-| 89 | PD7 | FT | **IO3** | TIM2_CH3 | IO | EXTI7 |
-| 90 | PB3 | FT | **SWO** | TRACESWO | SYS |  |
-| 91 | PB4 | FT_c | **HEART_LED** | GPIO | HMI |  |
-| 92 | PB5 | FT_f | **CAN2_RX** | FDCAN2_RX | CAN |  |
-| 93 | PB6 | FT_c | **STATUS_LED** | GPIO | HMI |  |
-| 94 | PB7 | FT_f | **BUZZER** | TIM3_CH4 | HMI |  |
-| 95 | PB8 | FT_f | **BOOT0** | BOOT0 | SYS | PB8-BOOT0 pin |
-| 96 | PB9 | FT_f | **GPS_TPS** | TIM17_CH1 | INS | input capture |
-| 97 | PE0 | FT | **IMU_INT1** | GPIO | INS | EXTI0 |
-| 98 | PE1 | FT | **L4** | TIM20_CH4 | LS |  |
-| 99 | VSS | — | VSS | supply | PWR | |
-| 100 | VDD | — | VDD | supply | PWR | |
-
-**Summary:** 80 of the 84 I/O pins are assigned. PC14/PC15 are reserved for an optional 32.768 kHz crystal. PA4 and PA5 (DAC/ADC/SPI1-capable) and PF10 go to the expansion header. PF2 is deliberately left unused because it sits between two analog inputs.
-
----
-
-## 5. Harness connector — MX23A40NF1 (U1)
-
-Footprint layout: 2 rows × 20 columns, 2.5 mm pitch. **Odd pins are on one row and even pins on the other**, so pins *n* and *n+1* (odd/even) face each other in the same column. Differential pairs (CAN H/L) and supply/return pairs use those facing positions.
-
-```
- column:  1    2    3    4    5    6    7    8    9    10   11   12   13   14   15   16   17   18   19   20
- odd  :   1    3    5    7    9    11   13   15   17   19   21   23   25   27   29   31   33   35   37   39
- even :   2    4    6    8    10   12   14   16   18   20   22   24   26   28   30   32   34   36   38   40
-          |-- power ------|-- actuators -----|-- CAN ---------|-- sensors (rail A / rail B) ---|-- digital IO -----|
-```
-
-| Pin | Signal | Schematic net | Pin | Signal | Schematic net |
-|---:|---|---|---:|---|---|
-| 1 | BATT+ (ECU supply) | `+BATT` | 2 | BATT+ (ECU supply) | `+BATT` |
-| 3 | GND (power) | `GND` | 4 | GND (power) | `GND` |
-| 5 | ACT_SUPPLY_IN (relay input) | `/SAFETY/RELAY_IN` | 6 | ACT_SUPPLY_IN | `/SAFETY/RELAY_IN` |
-| 7 | ACT_SUPPLY_OUT (relay switched) | `/SAFETY/RELAY_OUT` | 8 | ACT_SUPPLY_OUT | `/SAFETY/RELAY_OUT` |
-| 9 | LS1 (low-side output) | `/IO/LS1` | 10 | LS2 | `/IO/LS2` |
-| 11 | LS3 | `/IO/LS3` | 12 | LS4 | `/IO/LS4` |
-| 13 | ESTOP_A (loop out) | *new* | 14 | ESTOP_B (loop return) | *new* |
-| 15 | CAN1_H | `/CAN1/CAN+` | 16 | CAN1_L | `/CAN1/CAN-` |
-| 17 | CAN2_H | `/CAN2/CAN+` | 18 | CAN2_L | `/CAN2/CAN-` |
-| 19 | CAN3_H | `/CAN3/CAN+` | 20 | CAN3_L | `/CAN3/CAN-` |
-| 21 | SENS_5V_A | *new* | 22 | SENS_GND_A | `GND` (star point) |
-| 23 | AIN1 (APPS1) | `/IO/AIN1` | 24 | AIN3 (brake pressure 1) | `/IO/AIN3` |
-| 25 | AIN5 | `/IO/AIN5` | 26 | AIN7 | `/IO/AIN7` |
-| 27 | SENS_5V_B | *new* | 28 | SENS_GND_B | `GND` (star point) |
-| 29 | AIN2 (APPS2) | `/IO/AIN2` | 30 | AIN4 (brake pressure 2 / spare) | `/IO/AIN4` |
-| 31 | AIN6 | `/IO/AIN6` | 32 | AIN8 | `/IO/AIN8` |
-| 33 | GPIO1 | `/IO/GPIO1` | 34 | GPIO2 | `/IO/GPIO2` |
-| 35 | GPIO3 | `/IO/GPIO3` | 36 | GPIO4 | `/IO/GPIO4` |
-| 37 | GPIO5 | `/IO/GPIO5` | 38 | GPIO6 | `/IO/GPIO6` |
-| 39 | GPIO7 | `/IO/GPIO7` | 40 | GPIO8 | `/IO/GPIO8` |
-
-**Why this order:**
-- **High current at one end, low-level signals at the other.** Solenoid switching currents never run past the sensor pins, and the harness splits cleanly into a power bundle and a signal bundle.
-- **Two sensor groups.** Odd AIN channels (1, 3, 5, 7) are powered from SENS_5V_A; even channels (2, 4, 6, 8) from SENS_5V_B. Each group has its own return. **APPS1 = AIN1 on rail A and APPS2 = AIN2 on rail B**, so a short on one sensor's supply can't corrupt both pedal signals. AIN1/AIN2 map to MCU A1/A2 (PA0/PA1, `ADC12` pins) for simultaneous sampling.
-- **CAN H/L face each other** in one column, so the twisted pair stays twisted up to the connector.
-- **The E-stop loop** (pins 13/14) is wired in series with the relay coil. Opening it drops the relay regardless of firmware, and ESTOP_SENSE tells firmware it happened.
-- **Doubled pins** for BATT+, GND, ACT_SUPPLY_IN and ACT_SUPPLY_OUT share current and add redundancy.
-
-**All 40 pins are used.** If you need spares, a second connector is the clean way to get them. Alternatively, merge SENS_GND_A/B into GND, or drop AIN7/AIN8.
-
-> ⚠️ **Check the MX23A contact current rating** against your loads before committing. ACT_SUPPLY_OUT carries the sum of all four low-side loads. If the per-contact rating is a few amps, two pins won't be enough for 4 × 2 A, and the actuator supply should move to a separate power connector.
-
----
-
-## 6. Internal headers (inside the enclosure)
-
-| Header | Pins | Notes |
+| Line | Pin | Signal |
 |---|---|---|
-| J1 Tag-Connect TC2030 (exists) | 3V3, SWDIO (PA13), NRST, SWCLK (PA14), GND, SWO (PB3) | |
-| J2 Tag-Connect (RAK3172, exists) | as above, for the radio module | |
-| **ELRS receiver** (*new*, 4-pin) | +5V, GND, MCU TX → RX (PD8), MCU RX ← TX (PD9) | CRSF at 420 kbaud; full-duplex receivers |
-| **Expansion** (*new*, 8-pin) | +3.3V, +5V, GND, I2C4 SCL (PC6), I2C4 SDA (PC7), PA4, PA5, PF10 | PA4/PA5: DAC1_OUT1/2, ADC2, SPI1. PF10: static use only (next to HSE) |
+| 0 | PB0 | IO3 |
+| 1 | PB1 | IO4 |
+| 2 | PE2 | PGOOD |
+| 3 | PD3 | SD_DETECT |
+| 4 | PD4 | IMU_INT |
+| 5 | PC5 | KL15_SENSE |
+| 6 | PA6 | IO1 |
+| 7 | PA7 | IO2 |
+| 8 | PD8 | CAN2_ERR_N |
+| 9 | PE9 | IO5 |
+| 10 | — | free |
+| 11 | PE11 | IO6 |
+| 12 | — | free |
+| 13 | PE13 | IO7 |
+| 14 | PE14 | IO8 |
+| 15 | PA15 | GPS PPS (fallback only; normally TIM2 capture) |
+| 17 (internal) | — | RTC alarm |
+
+Polled (no EXTI): `USB_VBUS_PRESENT` (PD6), `CAN1_ERR_N` (PE0).
+
+### Trade-offs of this remap (on purpose)
+
+- **SWO lost**: PB3 is SPI1_SCK. Use RTT over SWD.
+- **TIM1_BKIN no longer protects the low-side outputs**: they're on TIM4/TIM9. The safety relay is the hardware cut.
+- **IMU data-ready is not hardware-captured**: EXTI + TIM2 read + ASM330 FIFO timestamps. PB10 (TIM2_CH3) is the fallback.
+- **2 encoder inputs** (IO1/IO2, IO5/IO6) instead of 3.
+- **Lost peripherals**: I2C1 (PB6–PB9 used), SPI2/SPI3, USART2, UART4/5, I2C3. **Still available**: I2C2 or USART3 (PB10/PB11), DAC2 (PA5), TIM4_CH3/4 (PD14/PD15).
 
 ---
 
-## 7. Reset and boot behaviour
+## 4. Harness connector — MX23A40NF1 (U1)
 
-| Concern | Situation | Handling |
-|---|---|---|
-| CAN TX at reset | PD1/PB13 are floating (analog) until init; PA15 has an internal pull-up at reset | The TJA1051 TXD pin has an internal pull-up, so all buses stay recessive |
-| UCPD dead-battery pull-downs | A high level on PA9/PA10 (GNSS UART idle-high) enables 5.1 kΩ pull-downs on PB6/PB4 | Only LEDs are on PB4/PB6. Set `PWR_CR3.UCPD1_DBDIS = 1` first thing in `main()`. **Never put a CAN TX on PB4/PB6**, which is why FDCAN2 TX is on PB13 rather than PB6 |
-| Heartbeat glitch | Pins with reset pull-ups (PA13, PA15, PB4) could give U21 a rising edge at boot and close the relay briefly | HEARTBEAT is on PC4 (analog at reset, held low by R84) |
-| Heartbeat source | A timer PWM would keep toggling if the firmware hangs | **Toggle HEARTBEAT in software** from the main loop, after the safety checks pass |
-| Low-side gates at reset | L1–L4 floating | Existing 10 kΩ gate pull-downs keep them off; TIM20 BKIN adds a hardware off-path |
-| BOOT0 | PB8 doubles as BOOT0 (SW2 + R40) | Keep it as BOOT0 only |
-| PC13–PC15 | Supplied through the backup power switch | Inputs only (VBUS_PRESENT is an input); don't drive LEDs from these |
-| SWD | PA13/PA14/PB3 at reset | JTAG pins PA15/PB4 are reused, so SWD only (no JTAG) |
+2 rows × 20 columns, 2.5 mm pitch. Odd pins are on one row and even pins on the other.
 
-**GPIO speed:** configure all slow outputs (LEDs, chip selects, enables, heartbeat, CAN_SILENT) at *low* speed to reduce edge noise. Use *high* speed only for SPI3 and the timer outputs.
-
----
-
-## 8. Schematic changes needed to implement this
-
-**Wiring:**
-- [ ] Wire every pin in §4 to its net via hierarchical labels; place no-connect flags on PF2, PC14, PC15 (unless the LSE is fitted).
-
-**INS:**
-- [ ] Add a magnetometer (e.g. LIS2MDL) on SPI3 with MAG_CS (PB15) and MAG_DRDY (PE6). This completes the 9-axis requirement in the README.
-- [ ] Route ASM330LHH INT2 to PD2.
-- [ ] Route NEO-M9N RESET_N to PB2 (open-drain, keep the SAFEBOOT test point).
-
-**CAN:**
-- [ ] Tie the S pin (pin 8) of U12/U14/U16 to CAN_SILENT (PE12), with a 10 kΩ pull-down so they default to normal mode.
-
-**Safety:**
-- [ ] U21 #CLR: replace the tie-high with a 10 kΩ pull-up to +3.3V plus SAFE_TRIP_N (PE4, open-drain), so firmware can force a trip.
-- [ ] U21 Q also goes to LS_BKIN (PF9) and WDG_Q_FB (PE5).
-- [ ] E-stop loop in series with the relay coil, out to connector pins 13/14, plus ESTOP_SENSE (PB10) through a divider or clamp.
-- [ ] RELAY_OUT divider to PE13. Keep the existing RELAY_IN divider (`RELAY_V_MEAS`) on PE7.
-
-**Diagnostics:**
-- [ ] LS1–LS4 drain dividers (e.g. 100k/8.2k + 100 nF) to PE8, PD10, PD11, PE10.
-- [ ] +5V divider to PE9.
-- [ ] Board-ID divider to PE11 (one resistor value per board revision).
-
-**Sensor supplies:**
-- [ ] Two protected 5 V sensor supplies (A/B) with enables PC5/PA3 and sense dividers to PE14/PE15.
-
-**HMI:**
-- [ ] Buzzer driver: N-MOSFET + magnetic buzzer from +5V, flyback diode, gate on PB7.
-- [ ] LEDs: series resistors; POWER LED from +3.3V directly; HEART/STATUS/RADIO on PB4/PB6/PB14.
-
-**Headers:**
-- [ ] ELRS 4-pin header on USART3; expansion header (§6).
-
-**Power:**
-- [ ] PGOOD to PC9 (the internal pull-up is enough).
-
-**Optional:**
-- [ ] 32.768 kHz crystal on PC14/PC15 (DNP), for an RTC that keeps time without GNSS.
-
----
-
-## 9. Firmware initialisation notes
-
-1. First instruction: `PWR_CR3 |= PWR_CR3_UCPD1_DBDIS`.
-2. Clocks: SYSCLK 170 MHz from the PLL using the **HSE crystal**. FDCAN kernel clock from the HSE or PLLQ (crystal accuracy is needed for CAN bit timing). USB from HSI48 with CRS synced to USB SOF.
-3. Configure TIM20 BKIN polarity so that **watchdog Q low = break active** → MOE cleared → L1–L4 forced low. Enable automatic output re-enable only if you want automatic recovery; for a safety output, prefer manual re-arm.
-4. Start ADC1/2 dual regular-simultaneous mode on the TIM6 trigger with DMA, then ADC3/4/5 in scan mode at a slower rate.
-5. Start the heartbeat only after self-tests pass (supplies within limits, CAN up, IMU responding, relay readback consistent).
-6. CubeMX can import this table: create the project for the STM32G474VETx and assign pins as in §4. It also checks AF conflicts for you; the AF numbers are in DS12288 Table 13.
-
----
-
-## 10. Assumptions and things to verify
-
-- The AF and analog channel data were extracted from DS12288 Rev 6 text. Cross-check in CubeMX before routing the board.
-- MX23A40NF1 contact current rating (§5) and physical row orientation (which row faces the PCB edge) must be confirmed from the JAE drawing.
-- The sensor-supply, readback, e-stop and buzzer circuits are proposed, not designed; their values still need sizing.
-- PA9/PA10 are also the USB-PD DBCC pins. That's harmless here because USB-PD isn't used and DBDIS is set at boot.
+| Pin | Net | Pin | Net |
+|---:|---|---:|---|
+| 1 | `+BATT` | 2 | `+BATT` |
+| 3 | `GND` | 4 | `GND` |
+| 5 | `/SAFETY/RELAY_IN` | 6 | `/SAFETY/RELAY_IN` |
+| 7 | `/SAFETY/RELAY_OUT` | 8 | `/SAFETY/RELAY_OUT` |
+| 9 | `/IO/LS1` | 10 | `/IO/LS2` |
+| 11 | `/IO/LS3` | 12 | `/IO/LS4` |
+| 13 | — (free) | 14 | — (free) |
+| 15 | `/CAN1/CAN+` | 16 | `/CAN1/CAN-` |
+| 17 | `/CAN2/CAN+` | 18 | `/CAN2/CAN-` |
+| 19 | — (free) | 20 | — (free) |
+| 21 | — (free) | 22 | `GND` |
+| 23 | `/IO/AIN1` | 24 | `/IO/AIN3` |
+| 25 | `/IO/AIN5` | 26 | `/IO/AIN7` |
+| 27 | — (free) | 28 | `GND` |
+| 29 | `/IO/AIN2` | 30 | `/IO/AIN4` |
+| 31 | `/IO/AIN6` | 32 | `/IO/AIN8` |
+| 33 | `/IO/GPIO1` | 34 | `/IO/GPIO2` |
+| 35 | `/IO/GPIO3` | 36 | `/IO/GPIO4` |
+| 37 | `/IO/GPIO5` | 38 | `/IO/GPIO6` |
+| 39 | `/IO/GPIO7` | 40 | `/IO/GPIO8` |

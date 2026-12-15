@@ -976,6 +976,18 @@
 		(uuid "0b4deb40-3889-4caa-8e87-8a9ead9dc698")
 	)
 	(junction
+		(at 177.8 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0464bc90-53c1-440c-af8e-be5989f45959")
+	)
+	(junction
+		(at 170.18 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "234b8301-b509-4793-bb60-2d0655f36bb0")
+	)
+	(junction
 		(at 144.78 80.01)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1005,7 +1017,27 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 85.09) (xy 149.86 85.09)
+			(xy 177.8 87.63) (xy 182.88 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08b2cbc2-c588-4ca6-9c9b-60d7d722b70a")
+	)
+	(wire
+		(pts
+			(xy 170.18 82.55) (xy 170.18 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1de92477-3714-4eac-8950-283486be0eed")
+	)
+	(wire
+		(pts
+			(xy 144.78 85.09) (xy 170.18 85.09)
 		)
 		(stroke
 			(width 0)
@@ -1015,7 +1047,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 87.63) (xy 149.86 87.63)
+			(xy 144.78 87.63) (xy 177.8 87.63)
 		)
 		(stroke
 			(width 0)
@@ -1025,17 +1057,17 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 82.55) (xy 170.18 86.36)
+			(xy 170.18 85.09) (xy 182.88 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a38578fa-553a-4df3-bb4b-db72211e2adc")
+		(uuid "97020f92-d53b-42e9-8273-94ea9a02b215")
 	)
 	(wire
 		(pts
-			(xy 177.8 82.55) (xy 177.8 86.36)
+			(xy 177.8 82.55) (xy 177.8 87.63)
 		)
 		(stroke
 			(width 0)
@@ -1043,29 +1075,9 @@
 		)
 		(uuid "b20ec336-d256-41ef-a3f5-cf7455ab92fd")
 	)
-	(label "SCL"
-		(at 170.18 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "48c56a77-a3d5-44d4-ace3-4b7416ac682a")
-	)
-	(label "SDA"
-		(at 177.8 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ca480f36-d593-4999-b663-0cb67a136e08")
-	)
 	(hierarchical_label "SDA"
 		(shape input)
-		(at 149.86 87.63 0)
+		(at 182.88 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1076,7 +1088,7 @@
 	)
 	(hierarchical_label "SCL"
 		(shape input)
-		(at 149.86 85.09 0)
+		(at 182.88 85.09 0)
 		(effects
 			(font
 				(size 1.27 1.27)

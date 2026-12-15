@@ -60,16 +60,27 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.1,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
       },
-      "diff_pair_dimensions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        },
+        {
+          "gap": 0.2,
+          "via_gap": 0.25,
+          "width": 0.2
+        }
+      ],
       "drc_exclusions": [],
       "meta": {
         "version": 2
@@ -140,7 +151,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.0,
+        "min_clearance": 0.127,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
@@ -153,7 +164,7 @@
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
         "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.2,
+        "min_track_width": 0.127,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
@@ -206,7 +217,21 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
+      "track_widths": [
+        0.0,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0,
+        1.5,
+        2.0,
+        2.5
+      ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
@@ -233,7 +258,28 @@
           "spacing": 0.6
         }
       },
-      "via_dimensions": [],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.5,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.8,
+          "drill": 0.4
+        },
+        {
+          "diameter": 1.0,
+          "drill": 0.5
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
@@ -499,8 +545,8 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
@@ -515,6 +561,114 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.2,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Battery",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_width": 0.25,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "CAN",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.25,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.2,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "HighCurrent",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.0,
+        "tuning_profile": "",
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.2,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Load",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.15,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "USB",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -522,7 +676,84 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "HighCurrent",
+        "pattern": "/RELAY_IN"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "/RELAY_OUT"
+      },
+      {
+        "netclass": "Load",
+        "pattern": "/LS?"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "KL30"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "/POWER/VIN"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "Net-(D23--)"
+      },
+      {
+        "netclass": "Battery",
+        "pattern": "Net-(D36--)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Default",
+        "pattern": "+3.3V*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/USB/VBUS"
+      },
+      {
+        "netclass": "CAN",
+        "pattern": "/CAN?_H"
+      },
+      {
+        "netclass": "CAN",
+        "pattern": "/CAN?_L"
+      },
+      {
+        "netclass": "CAN",
+        "pattern": "/CAN?/can+"
+      },
+      {
+        "netclass": "CAN",
+        "pattern": "/CAN?/can-"
+      },
+      {
+        "netclass": "CAN",
+        "pattern": "/CAN?/SPLIT"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB/USBD+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB/USBD-"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -665,7 +896,7 @@
         "uuid": "3397f8d0-252d-4001-b6d6-47cdaea6328a"
       }
     ],
-    "used_designators": "#FLG1,#FLG5,#PWR1-164,#PWR166,#PWR263-298,C1-77,C86-88,D1-40,F1,FB1,FL1-3,IC8-10,J1-3,J5-6,JP1-3,L1-3,P1,Q1,R1-91,RF1-2,RLY1,RN1-2,SW1-2,TP1-4,U1-22,USBC1,X1,Y1-2",
+    "used_designators": "#FLG1,#FLG5,#PWR1-164,#PWR166,#PWR175-228,#PWR263-298,C1-92,C94-95,Card1,D1-53,E1-16,F1,FB1,FL1-3,H1-2,IC8-10,J1-3,J5-6,JP1-3,L1-3,P1,Q1,R1-117,RF1-2,RLY1,RN1-2,SW1-4,TP1-4,U1-24,USBC1,X1,Y1-2",
     "variants": []
   },
   "sheets": [
@@ -698,8 +929,8 @@
       "CAN2"
     ],
     [
-      "10335b07-fa41-460a-a559-3abea97e6e56",
-      "CAN3"
+      "feb88ee6-dcdd-4880-b92b-b1ac1d6ee3f9",
+      "SD"
     ],
     [
       "87bfb824-8fb5-408c-b9c4-8d1e86adff1f",
@@ -714,8 +945,44 @@
       "SAFETY"
     ],
     [
-      "63fdf512-476c-4c75-9a53-d6bef03f5bcb",
-      "EEPROM"
+      "dc88534b-889e-4949-ba08-cdbb1e5c1fb5",
+      "GPIO1"
+    ],
+    [
+      "e9808523-c783-49bd-aab3-4d33dbaa823d",
+      "GPIO2"
+    ],
+    [
+      "047aa591-5ac9-4864-9102-98fc19b54084",
+      "GPIO3"
+    ],
+    [
+      "7b7ee9d0-dde1-4aca-badf-8a5a1567aec4",
+      "GPIO4"
+    ],
+    [
+      "72576d96-e87d-41da-aa1b-8cabf6d586b5",
+      "GPIO5"
+    ],
+    [
+      "3c2f9e76-3d39-47ec-9f8a-9f0f9ab73176",
+      "GPIO6"
+    ],
+    [
+      "53d4cc7a-f9ea-460a-a87d-fa5e54b47c78",
+      "GPIO7"
+    ],
+    [
+      "e0ff88ce-130c-4c94-848c-a3ba2ab4caaa",
+      "GPIO8"
+    ],
+    [
+      "fc76bb78-5a0d-4243-9031-ecc57172ce87",
+      "ANALOG1"
+    ],
+    [
+      "1ddda9db-572c-460d-bc57-1a45bf7f7581",
+      "ANALOG2"
     ]
   ],
   "text_variables": {},

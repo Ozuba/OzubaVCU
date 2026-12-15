@@ -602,7 +602,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "JLCImport:TJA1051T_3_1J"
+		(symbol "JLCImport:TJA1043T_1J"
 			(pin_names
 				(offset 1.016)
 			)
@@ -612,7 +612,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 8.858 0)
+				(at 0 12.668 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -621,8 +621,8 @@
 					)
 				)
 			)
-			(property "Value" "TJA1051T_3_1J"
-				(at 0 -8.858 0)
+			(property "Value" "TJA1043T_1J"
+				(at 0 -12.668 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -631,7 +631,7 @@
 					)
 				)
 			)
-			(property "Footprint" "JLCImport:TJA1051T_3_1J"
+			(property "Footprint" "JLCImport:TJA1043T_1J"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -642,7 +642,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/TJA1051.pdf"
+			(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/TJA1043.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -653,7 +653,7 @@
 					)
 				)
 			)
-			(property "Description" "-40℃~+150℃ 110mA 4.5V~5.5V 5Mbps CAN FD Transceiver SOIC-8-150mil CAN Transceivers ROHS"
+			(property "Description" "-40℃~+150℃ 2uA 4.5V~5.5V 5Mbps 65mA CAN FD Transceiver SOIC-14 CAN Transceivers ROHS"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -664,7 +664,7 @@
 					)
 				)
 			)
-			(property "LCSC" "C38695"
+			(property "LCSC" "C140826"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -686,7 +686,7 @@
 					)
 				)
 			)
-			(property "Manufacturer Part" "TJA1051T/3/1J"
+			(property "Manufacturer Part" "TJA1043T/1J"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -697,7 +697,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "C38695 NXP Semicon SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL TJA1051T/3/1J"
+			(property "ki_keywords" "C140826 NXP Semicon SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL TJA1043T/1J"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -708,10 +708,21 @@
 					)
 				)
 			)
-			(symbol "TJA1051T_3_1J_0_1"
+			(symbol "TJA1043T_1J_0_1"
 				(circle
-					(center -6.35 5.588)
-					(radius 0.254)
+					(center -8.89 9.398)
+					(radius 0.381)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center -8.89 9.398)
+					(radius 0.381)
 					(stroke
 						(width 0.254)
 						(type solid)
@@ -722,13 +733,13 @@
 				)
 				(polyline
 					(pts
-						(xy 7.112 -6.858) (xy 7.2111 -6.8482) (xy 7.3064 -6.8193) (xy 7.3942 -6.7724) (xy 7.4712 -6.7092)
-						(xy 7.5344 -6.6322) (xy 7.5813 -6.5444) (xy 7.6102 -6.4491) (xy 7.62 -6.35) (xy 7.6102 6.4491)
-						(xy 7.5813 6.5444) (xy 7.5344 6.6322) (xy 7.4712 6.7092) (xy 7.3942 6.7724) (xy 7.3064 6.8193)
-						(xy 7.2111 6.8482) (xy 7.112 6.858) (xy -7.2111 6.8482) (xy -7.3064 6.8193) (xy -7.3942 6.7724)
-						(xy -7.4712 6.7092) (xy -7.5344 6.6322) (xy -7.5813 6.5444) (xy -7.6102 6.4491) (xy -7.62 6.35)
-						(xy -7.6102 -6.4491) (xy -7.5813 -6.5444) (xy -7.5344 -6.6322) (xy -7.4712 -6.7092) (xy -7.3942 -6.7724)
-						(xy -7.3064 -6.8193) (xy -7.2111 -6.8482) (xy -7.112 -6.858) (xy 7.112 -6.858)
+						(xy 9.652 -10.668) (xy 9.7511 -10.6582) (xy 9.8464 -10.6293) (xy 9.9342 -10.5824) (xy 10.0112 -10.5192)
+						(xy 10.0744 -10.4422) (xy 10.1213 -10.3544) (xy 10.1502 -10.2591) (xy 10.16 -10.16) (xy 10.1502 10.2591)
+						(xy 10.1213 10.3544) (xy 10.0744 10.4422) (xy 10.0112 10.5192) (xy 9.9342 10.5824) (xy 9.8464 10.6293)
+						(xy 9.7511 10.6582) (xy 9.652 10.668) (xy -9.7511 10.6582) (xy -9.8464 10.6293) (xy -9.9342 10.5824)
+						(xy -10.0112 10.5192) (xy -10.0744 10.4422) (xy -10.1213 10.3544) (xy -10.1502 10.2591) (xy -10.16 10.16)
+						(xy -10.1502 -10.2591) (xy -10.1213 -10.3544) (xy -10.0744 -10.4422) (xy -10.0112 -10.5192) (xy -9.9342 -10.5824)
+						(xy -9.8464 -10.6293) (xy -9.7511 -10.6582) (xy -9.652 -10.668) (xy 9.652 -10.668)
 					)
 					(stroke
 						(width 0.254)
@@ -739,7 +750,7 @@
 					)
 				)
 				(pin unspecified line
-					(at -10.16 3.81 0)
+					(at -12.7 7.62 0)
 					(length 2.54)
 					(name "TXD"
 						(effects
@@ -757,7 +768,7 @@
 					)
 				)
 				(pin unspecified line
-					(at -10.16 1.27 0)
+					(at -12.7 5.08 0)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -775,7 +786,7 @@
 					)
 				)
 				(pin unspecified line
-					(at -10.16 -1.27 0)
+					(at -12.7 2.54 0)
 					(length 2.54)
 					(name "VCC"
 						(effects
@@ -793,7 +804,7 @@
 					)
 				)
 				(pin unspecified line
-					(at -10.16 -3.81 0)
+					(at -12.7 0 0)
 					(length 2.54)
 					(name "RXD"
 						(effects
@@ -811,7 +822,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 10.16 -3.81 180)
+					(at -12.7 -2.54 0)
 					(length 2.54)
 					(name "VIO"
 						(effects
@@ -829,9 +840,9 @@
 					)
 				)
 				(pin unspecified line
-					(at 10.16 -1.27 180)
+					(at -12.7 -5.08 0)
 					(length 2.54)
-					(name "CANL"
+					(name "EN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -847,9 +858,9 @@
 					)
 				)
 				(pin unspecified line
-					(at 10.16 1.27 180)
+					(at -12.7 -7.62 0)
 					(length 2.54)
-					(name "CANH"
+					(name "INH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -865,9 +876,9 @@
 					)
 				)
 				(pin unspecified line
-					(at 10.16 3.81 180)
+					(at 12.7 -7.62 180)
 					(length 2.54)
-					(name "S"
+					(name "ERR_N"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -882,245 +893,17 @@
 						)
 					)
 				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Jumper:SolderJumper_3_Open"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "JP"
-				(at -2.54 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SolderJumper_3_Open"
-				(at 0 2.794 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Solder Jumper, 3-pole, open"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Solder Jumper SPDT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SolderJumper*Open*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SolderJumper_3_Open_0_1"
-				(polyline
-					(pts
-						(xy -2.54 0) (xy -2.032 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 1.016) (xy -1.016 -1.016)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -1.016 -1.016)
-					(mid -2.0276 0)
-					(end -1.016 1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -1.016 -1.016)
-					(mid -2.0276 0)
-					(end -1.016 1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start -0.508 1.016)
-					(end 0.508 -1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 -1.016)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 1.016 1.016)
-					(mid 2.0276 0)
-					(end 1.016 -1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 1.016 1.016)
-					(mid 2.0276 0)
-					(end 1.016 -1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 1.016) (xy 1.016 -1.016)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 2.032 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SolderJumper_3_Open_1_1"
-				(pin passive line
-					(at -5.08 0 0)
+				(pin unspecified line
+					(at 12.7 -5.08 180)
 					(length 2.54)
-					(name "A"
+					(name "WAKE"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.54)
-					(name "C"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1128,17 +911,89 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 5.08 0 180)
+				(pin unspecified line
+					(at 12.7 -2.54 180)
 					(length 2.54)
-					(name "B"
+					(name "VBAT"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "3"
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "SPLIT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "CANL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "CANH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "STB_N"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1822,7 +1677,7 @@
 	)
 	(text "This transciever\ntollerates higher busfault voltages \n+-58V\n"
 		(exclude_from_sim no)
-		(at 97.282 117.856 0)
+		(at 100.076 140.97 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1860,20 +1715,22 @@
 		(uuid "6efc0a84-97cb-49e7-8a0d-5dcc9348e6ad")
 	)
 	(junction
+		(at 179.07 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "78078686-e783-444a-abdd-86916582275f")
+	)
+	(junction
 		(at 199.39 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9d50618c-9a4a-4bbb-a8c2-a0808a8a90e0")
 	)
 	(junction
-		(at 73.66 105.41)
+		(at 68.58 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "be913839-a7d7-48ab-828e-04c82332d297")
-	)
-	(no_connect
-		(at 107.95 100.33)
-		(uuid "a420abae-3238-4bda-9826-eb3e175a138f")
 	)
 	(wire
 		(pts
@@ -1907,13 +1764,13 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 107.95) (xy 171.45 107.95)
+			(xy 179.07 102.87) (xy 179.07 107.95)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0be16048-e052-4b7d-b99c-4df7059eb23b")
+		(uuid "11a1a3d7-ebcd-4d98-ba21-2a9be1a9db87")
 	)
 	(wire
 		(pts
@@ -1924,6 +1781,16 @@
 			(type default)
 		)
 		(uuid "1373ac50-be23-4b1b-a165-83d7cb0373d1")
+	)
+	(wire
+		(pts
+			(xy 107.95 107.95) (xy 115.57 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "143b32b6-b369-47f2-a7bf-eef320e2af98")
 	)
 	(wire
 		(pts
@@ -2037,6 +1904,16 @@
 	)
 	(wire
 		(pts
+			(xy 185.42 102.87) (xy 179.07 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7dd51765-ffda-40a6-9922-0baad3e70b87")
+	)
+	(wire
+		(pts
 			(xy 128.27 106.68) (xy 134.62 106.68)
 		)
 		(stroke
@@ -2047,6 +1924,16 @@
 	)
 	(wire
 		(pts
+			(xy 179.07 102.87) (xy 179.07 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e02c5a5-5122-441f-93f2-ade74598bd5a")
+	)
+	(wire
+		(pts
 			(xy 148.59 101.6) (xy 144.78 101.6)
 		)
 		(stroke
@@ -2054,16 +1941,6 @@
 			(type default)
 		)
 		(uuid "a7680ae9-2a95-42d1-8e4a-43cbbe02248b")
-	)
-	(wire
-		(pts
-			(xy 179.07 97.79) (xy 171.45 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afd9bad1-80a8-4f9d-827a-45ce177378bc")
 	)
 	(wire
 		(pts
@@ -2087,6 +1964,16 @@
 	)
 	(wire
 		(pts
+			(xy 175.26 102.87) (xy 179.07 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d0bc8d8d-5589-4310-99ca-3baf11c4f68c")
+	)
+	(wire
+		(pts
 			(xy 199.39 88.9) (xy 214.63 88.9)
 		)
 		(stroke
@@ -2107,13 +1994,23 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 105.41) (xy 87.63 105.41)
+			(xy 55.88 105.41) (xy 82.55 105.41)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "eedc0943-82bd-4655-9c28-f947f56ebdff")
+	)
+	(label "SPLIT"
+		(at 185.42 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0fc26d32-bbfc-4406-8a4f-f5c091dcbce6")
 	)
 	(label "can+"
 		(at 118.11 102.87 0)
@@ -2125,6 +2022,16 @@
 		)
 		(uuid "12958bee-08da-46b4-bebb-5b5ddd9a085b")
 	)
+	(label "SPLIT"
+		(at 115.57 107.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "12ed5e72-fcd2-4ab6-9004-27793af5de80")
+	)
 	(label "can-"
 		(at 118.11 105.41 0)
 		(effects
@@ -2134,6 +2041,52 @@
 			(justify left bottom)
 		)
 		(uuid "975c5ade-328f-4fc5-b24d-853154ba3972")
+	)
+	(global_label "KL30_SAFE"
+		(shape input)
+		(at 107.95 110.49 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a6d79bc4-b166-4cf3-92f5-b2a29181b545")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 121.1556 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "INH"
+		(shape output)
+		(at 82.55 115.57 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0003e626-5380-416f-8447-5859e3cc71df")
+	)
+	(hierarchical_label "STB_N"
+		(shape input)
+		(at 107.95 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4d6980f1-daba-4b59-b0a2-b3170f6920bb")
 	)
 	(hierarchical_label "CAN-"
 		(shape bidirectional)
@@ -2148,7 +2101,7 @@
 	)
 	(hierarchical_label "CAN_RX"
 		(shape output)
-		(at 87.63 107.95 180)
+		(at 82.55 107.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2159,7 +2112,7 @@
 	)
 	(hierarchical_label "CAN_TX"
 		(shape input)
-		(at 87.63 100.33 180)
+		(at 82.55 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2167,6 +2120,28 @@
 			(justify right)
 		)
 		(uuid "b0f9a16c-f88f-4eca-b858-14ec3eef37a6")
+	)
+	(hierarchical_label "ERR_N"
+		(shape output)
+		(at 107.95 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "be4a70e0-f368-4433-80c1-916b997afcb4")
+	)
+	(hierarchical_label "EN"
+		(shape input)
+		(at 82.55 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f08c6f8d-5f5b-4776-a410-18b9b8265e14")
 	)
 	(hierarchical_label "CAN+"
 		(shape bidirectional)
@@ -2181,7 +2156,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 163.83 102.87 270)
+		(at 171.45 102.87 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2191,7 +2166,7 @@
 		(dnp no)
 		(uuid "01199e12-0825-4de4-9046-5710de974596")
 		(property "Reference" "C48"
-			(at 163.83 95.25 90)
+			(at 171.45 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2201,7 +2176,7 @@
 			)
 		)
 		(property "Value" "4.7nF"
-			(at 163.83 97.79 90)
+			(at 171.45 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2211,7 +2186,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 160.02 103.8352 0)
+			(at 167.64 103.8352 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2222,7 +2197,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 163.83 102.87 0)
+			(at 171.45 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2233,7 +2208,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 163.83 102.87 0)
+			(at 171.45 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2251,10 +2226,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C56")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "C48")
 					(unit 1)
@@ -2341,10 +2312,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "R66")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "R62")
 					(unit 1)
@@ -2358,7 +2325,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 73.66 101.6 0)
+		(at 68.58 101.6 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -2369,7 +2336,7 @@
 		(dnp no)
 		(uuid "0c86a0c7-2398-4fcb-b16c-0929da984c67")
 		(property "Reference" "C47"
-			(at 65.532 99.314 0)
+			(at 60.452 99.314 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2380,7 +2347,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 69.088 101.6 0)
+			(at 64.008 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2391,7 +2358,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 72.6948 105.41 0)
+			(at 67.6148 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2402,7 +2369,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 101.6 0)
+			(at 68.58 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2413,7 +2380,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 73.66 101.6 0)
+			(at 68.58 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2431,10 +2398,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C55")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "C47")
 					(unit 1)
@@ -2448,7 +2411,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 73.66 97.79 0)
+		(at 68.58 97.79 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -2460,7 +2423,7 @@
 		(fields_autoplaced yes)
 		(uuid "0f79529f-ee59-4c43-8a6c-8d18f70fbc44")
 		(property "Reference" "#PWR0102"
-			(at 73.66 91.44 0)
+			(at 68.58 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2471,7 +2434,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 73.66 92.71 0)
+			(at 68.58 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2481,7 +2444,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 97.79 0)
+			(at 68.58 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2492,7 +2455,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 97.79 0)
+			(at 68.58 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2503,7 +2466,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 73.66 97.79 0)
+			(at 68.58 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2518,10 +2481,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0118")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0102")
 					(unit 1)
@@ -2534,240 +2493,8 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCImport:TJA1051T_3_1J")
-		(at 97.79 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1757fc6a-6c37-40dc-9f74-bfa53535ae1d")
-		(property "Reference" "U12"
-			(at 97.79 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TJA1051T_3_1J"
-			(at 97.79 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "JLCImport:TJA1051T_3_1J"
-			(at 97.79 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/TJA1051.pdf"
-			(at 97.79 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-40℃~+150℃ 110mA 4.5V~5.5V 5Mbps CAN FD Transceiver SOIC-8-150mil CAN Transceivers ROHS"
-			(at 97.79 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C38695"
-			(at 97.79 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "NXP Semicon"
-			(at 97.79 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "TJA1051T/3/1J"
-			(at 97.79 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "5"
-			(uuid "d6e53a06-2628-4ce8-bff7-67709d9cebd6")
-		)
-		(pin "3"
-			(uuid "20c3d8e6-3440-42e1-84a4-07abee4579ab")
-		)
-		(pin "2"
-			(uuid "28a4fb97-c21f-4a93-99ac-5a5669004538")
-		)
-		(pin "7"
-			(uuid "19445593-d0e3-4f86-81e5-9151ff97e9b2")
-		)
-		(pin "6"
-			(uuid "76c5ee4d-3702-4f2f-bd5c-7b16b37ba28a")
-		)
-		(pin "8"
-			(uuid "37be187d-662d-482a-8026-083469575712")
-		)
-		(pin "1"
-			(uuid "2ae6187a-160c-40a5-b2ff-50aefbc90b7b")
-		)
-		(pin "4"
-			(uuid "88faafe2-12b5-4344-af14-f698d894ff5b")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "U16")
-					(unit 1)
-				)
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "U12")
-					(unit 1)
-				)
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "U14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_3_Open")
-		(at 171.45 102.87 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1c48469b-4996-4402-b599-a5728bd74a79")
-		(property "Reference" "JP1"
-			(at 173.99 101.6 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SolderJumper_3_Open"
-			(at 173.99 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
-			(at 171.45 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 171.45 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 171.45 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "31771fe3-1482-4162-a3c9-f8185b27bae6")
-		)
-		(pin "2"
-			(uuid "ab91631d-cd5d-4937-a7d7-38146206e156")
-		)
-		(pin "3"
-			(uuid "a730a633-a898-4d56-9ec6-d7db43492c0f")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "JP3")
-					(unit 1)
-				)
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
-					(reference "JP1")
-					(unit 1)
-				)
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
-					(reference "JP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 87.63 102.87 270)
+		(at 82.55 102.87 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2778,7 +2505,7 @@
 		(fields_autoplaced yes)
 		(uuid "4d69644e-f564-4509-8c96-53be728a9d4d")
 		(property "Reference" "#PWR0103"
-			(at 81.28 102.87 0)
+			(at 76.2 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2789,7 +2516,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 83.82 102.8699 90)
+			(at 78.74 102.8699 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2800,7 +2527,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 87.63 102.87 0)
+			(at 82.55 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2811,7 +2538,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 87.63 102.87 0)
+			(at 82.55 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2822,7 +2549,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 87.63 102.87 0)
+			(at 82.55 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2837,10 +2564,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0119")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0103")
 					(unit 1)
@@ -2964,10 +2687,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "U17")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "U13")
 					(unit 1)
@@ -2981,7 +2700,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 71.12 105.41 90)
+		(at 55.88 105.41 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2992,7 +2711,7 @@
 		(fields_autoplaced yes)
 		(uuid "585435b7-fe67-4106-bf3a-49c5495950cc")
 		(property "Reference" "#PWR0101"
-			(at 74.93 105.41 0)
+			(at 59.69 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3003,7 +2722,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 67.31 105.4099 90)
+			(at 52.07 105.4099 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3014,7 +2733,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 105.41 0)
+			(at 55.88 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3025,7 +2744,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 105.41 0)
+			(at 55.88 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3036,7 +2755,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 71.12 105.41 0)
+			(at 55.88 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3051,10 +2770,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0117")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0101")
 					(unit 1)
@@ -3138,16 +2853,95 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0124")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0108")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
 					(reference "#PWR0116")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 82.55 110.49 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "749dfd26-4840-4290-8b7d-aacc78b89f4f")
+		(property "Reference" "#PWR025"
+			(at 86.36 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 78.74 110.4899 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 82.55 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 82.55 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 82.55 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "74b4b0fc-9813-4506-bc9a-a3176d7bb78d")
+		)
+		(instances
+			(project "euskoelECU"
+				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
+					(reference "#PWR025")
+					(unit 1)
+				)
+				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -3231,10 +3025,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "D33")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "D31")
 					(unit 1)
@@ -3317,10 +3107,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0122")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0106")
 					(unit 1)
@@ -3407,10 +3193,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "R65")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "R61")
 					(unit 1)
@@ -3497,10 +3279,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C57")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "C49")
 					(unit 1)
@@ -3587,10 +3365,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "C58")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "C50")
 					(unit 1)
@@ -3604,7 +3378,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 102.87 270)
+		(at 167.64 102.87 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3614,7 +3388,7 @@
 		(dnp no)
 		(uuid "b267695d-adba-4300-a912-c57ba58b552f")
 		(property "Reference" "#PWR0105"
-			(at 153.67 102.87 0)
+			(at 161.29 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3625,7 +3399,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 161.544 106.426 90)
+			(at 169.164 106.426 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3636,7 +3410,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 102.87 0)
+			(at 167.64 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3647,7 +3421,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 102.87 0)
+			(at 167.64 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3658,7 +3432,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 160.02 102.87 0)
+			(at 167.64 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3673,10 +3447,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0121")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0105")
 					(unit 1)
@@ -3759,10 +3529,6 @@
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0123")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0107")
 					(unit 1)
@@ -3775,8 +3541,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
-		(at 107.95 107.95 270)
+		(lib_id "power:GND")
+		(at 107.95 113.03 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3785,9 +3551,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "fb80c836-a03e-417c-8f45-1e2ef22e9af1")
+		(uuid "c0b82112-d3e3-4d8f-855f-747d72d10888")
 		(property "Reference" "#PWR0104"
-			(at 104.14 107.95 0)
+			(at 114.3 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3797,19 +3563,19 @@
 				)
 			)
 		)
-		(property "Value" "+3.3V"
-			(at 111.76 107.9499 90)
+		(property "Value" "GND"
+			(at 111.76 113.0299 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 107.95 107.95 0)
+			(at 107.95 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3820,7 +3586,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 107.95 107.95 0)
+			(at 107.95 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3830,8 +3596,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 107.95 107.95 0)
+		(property "Description" ""
+			(at 107.95 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3842,20 +3608,169 @@
 			)
 		)
 		(pin "1"
-			(uuid "41761d45-7be7-4876-9fd0-f378ce8ee275")
+			(uuid "5db9e5b9-bbeb-46b1-8b12-cb1e3b86f619")
 		)
 		(instances
 			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/10335b07-fa41-460a-a559-3abea97e6e56"
-					(reference "#PWR0120")
-					(unit 1)
-				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
 					(reference "#PWR0104")
 					(unit 1)
 				)
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
 					(reference "#PWR0112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCImport:TJA1043T_1J")
+		(at 95.25 107.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cb636f09-5959-4266-bc28-20e2bc0e77fb")
+		(property "Reference" "U3"
+			(at 95.25 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TJA1043T_1J"
+			(at 95.25 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "JLCImport:TJA1043T_1J"
+			(at 95.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/TJA1043.pdf"
+			(at 95.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "-40℃~+150℃ 2uA 4.5V~5.5V 5Mbps 65mA CAN FD Transceiver SOIC-14 CAN Transceivers ROHS"
+			(at 95.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C140826"
+			(at 95.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "NXP Semicon"
+			(at 95.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "TJA1043T/1J"
+			(at 95.25 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ef91ae1f-7c23-4bcf-a6b7-7a9198a7540f")
+		)
+		(pin "5"
+			(uuid "300919a7-9167-4b7a-96cd-82cf1257fb2a")
+		)
+		(pin "7"
+			(uuid "903c795a-d67e-409d-aec8-0a54a58979c1")
+		)
+		(pin "11"
+			(uuid "f053ce4f-7de7-41bc-a8d7-9f29264b718e")
+		)
+		(pin "9"
+			(uuid "26e64778-a303-4765-8408-520cec2ca446")
+		)
+		(pin "3"
+			(uuid "297467b5-04f7-4a02-8033-0b4ff5c75a75")
+		)
+		(pin "13"
+			(uuid "cab87d78-9d71-4e9e-b16a-0dda8c19a8ea")
+		)
+		(pin "14"
+			(uuid "f609e86c-e316-4827-8fc7-dc15e783aab2")
+		)
+		(pin "4"
+			(uuid "993aebfe-7f1a-4778-bc5e-b41a7db2b81f")
+		)
+		(pin "12"
+			(uuid "f19f5c75-eba0-48c5-a3a2-4217945bb0f7")
+		)
+		(pin "6"
+			(uuid "f924c1bb-ca46-420e-8a61-7f791b6368b2")
+		)
+		(pin "8"
+			(uuid "5eef51f4-adc2-4a8f-b529-41f3b06a7449")
+		)
+		(pin "10"
+			(uuid "cc4bf310-758a-4292-a7f6-3f6043ab7d73")
+		)
+		(pin "1"
+			(uuid "ad34d3b5-3916-477e-b25a-e7ede8a4aab2")
+		)
+		(instances
+			(project "euskoelECU"
+				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/422acbd4-4b88-4e90-aa8d-86a87e1c8047"
+					(reference "U3")
+					(unit 1)
+				)
+				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/923a1f83-f659-4414-84a8-b9631164bddb"
+					(reference "U17")
 					(unit 1)
 				)
 			)

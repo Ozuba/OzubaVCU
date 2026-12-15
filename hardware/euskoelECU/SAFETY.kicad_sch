@@ -1881,22 +1881,10 @@
 		(uuid "90944bb8-9cbd-4cef-b928-f0bdef77084b")
 	)
 	(junction
-		(at 212.09 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b140ed55-ff65-4443-b2f6-1ca681918c43")
-	)
-	(junction
 		(at 163.83 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c50d3061-91f7-40f7-88a8-aa6410af76a7")
-	)
-	(junction
-		(at 228.6 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d340e23b-1000-4f15-9ce6-1417f25a3860")
 	)
 	(junction
 		(at 92.71 93.98)
@@ -1926,23 +1914,13 @@
 	)
 	(wire
 		(pts
-			(xy 171.45 81.28) (xy 171.45 92.71)
+			(xy 171.45 81.28) (xy 171.45 82.55)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "09ba7ff8-13e3-4185-9df8-f0d353dc82c9")
-	)
-	(wire
-		(pts
-			(xy 212.09 93.98) (xy 212.09 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "103a1b2b-7da2-4f62-bb0e-482e67359baa")
 	)
 	(wire
 		(pts
@@ -1973,16 +1951,6 @@
 			(type default)
 		)
 		(uuid "166571ff-5d8a-49b7-9d76-7a0519fcaed1")
-	)
-	(wire
-		(pts
-			(xy 228.6 99.06) (xy 228.6 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ae1f244-c7c2-46e0-8144-ec169f064876")
 	)
 	(wire
 		(pts
@@ -2036,16 +2004,6 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 91.44) (xy 212.09 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "45f7e61b-1318-4c0b-82ec-bdb1c8608526")
-	)
-	(wire
-		(pts
 			(xy 163.83 110.49) (xy 163.83 104.14)
 		)
 		(stroke
@@ -2076,16 +2034,6 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 91.44) (xy 226.06 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "66681c63-b366-49a7-af6e-6dcc0d293bc4")
-	)
-	(wire
-		(pts
 			(xy 163.83 93.98) (xy 163.83 81.28)
 		)
 		(stroke
@@ -2093,16 +2041,6 @@
 			(type default)
 		)
 		(uuid "6be0b6bf-f93a-45dd-b9ec-09e5f7396216")
-	)
-	(wire
-		(pts
-			(xy 228.6 91.44) (xy 234.95 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85469e2e-0668-44bb-8577-4d4846a70e65")
 	)
 	(wire
 		(pts
@@ -2166,16 +2104,6 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 91.44) (xy 220.98 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d91afa46-3be4-474f-a44d-e500c219aae3")
-	)
-	(wire
-		(pts
 			(xy 153.67 60.96) (xy 153.67 67.31)
 		)
 		(stroke
@@ -2226,7 +2154,7 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 92.71) (xy 180.34 81.28)
+			(xy 180.34 82.55) (xy 180.34 81.28)
 		)
 		(stroke
 			(width 0)
@@ -2244,56 +2172,27 @@
 		)
 		(uuid "f4eb8d0e-3131-4f85-a308-aee6dbd9a056")
 	)
-	(wire
-		(pts
-			(xy 203.2 83.82) (xy 212.09 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ffa3f5ff-c472-469b-b3c9-4ac5b004301a")
-	)
-	(label "RELAY_OUT"
-		(at 171.45 92.71 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3230b28d-3f0a-48ba-98b2-032cb339e387")
-	)
-	(label "RELAY_IN"
-		(at 203.2 83.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "47ee7ec8-4699-490a-8481-a4dfe5d0a23e")
-	)
-	(label "RELAY_IN"
-		(at 180.34 92.71 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7ed0d7cd-ff5d-4c35-bd5d-47e025117dce")
-	)
-	(hierarchical_label "RELAY_V_MEAS"
+	(hierarchical_label "RELAY_IN"
 		(shape input)
-		(at 234.95 91.44 0)
+		(at 180.34 82.55 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "6d64159f-0fad-4f5e-a66b-b1010b481d0d")
+		(uuid "9e38e413-a815-4042-8fb2-7b149961139b")
+	)
+	(hierarchical_label "RELAY_OUT"
+		(shape input)
+		(at 171.45 82.55 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c6174ce5-733b-4763-ae43-40ecc32d064c")
 	)
 	(hierarchical_label "HEARTBEAT"
 		(shape input)
@@ -2705,84 +2604,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 228.6 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5ffe889e-142c-4666-b98a-6c018d8748f3")
-		(property "Reference" "#PWR0159"
-			(at 228.6 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 228.6 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 228.6 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 228.6 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 228.6 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "98ad03f7-a73a-4709-8272-0ca10832baf5")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
-					(reference "#PWR0159")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 163.83 53.34 0)
 		(mirror y)
@@ -2934,84 +2755,6 @@
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
 					(reference "#PWR0154")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 212.09 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "868db468-68f6-4089-928e-425274064f1c")
-		(property "Reference" "#PWR0158"
-			(at 212.09 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 212.09 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 212.09 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 212.09 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 212.09 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "78fa420a-83f5-4623-8a10-a39cf2796f9f")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
-					(reference "#PWR0158")
 					(unit 1)
 				)
 			)
@@ -3381,88 +3124,6 @@
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
 					(reference "R87")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 212.09 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a35c8ae3-bf86-4379-be13-499908f7a9fa")
-		(property "Reference" "R88"
-			(at 214.63 85.0899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "150k"
-			(at 214.63 87.6299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 212.09 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 212.09 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 212.09 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6f542dcf-4e99-48f0-bb92-c115c827ae44")
-		)
-		(pin "2"
-			(uuid "99f93399-d020-4ca7-b244-91bdc23d36cd")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
-					(reference "R88")
 					(unit 1)
 				)
 			)
@@ -4015,88 +3676,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
-		(at 212.09 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d4e9b2b4-f6d5-4e88-804b-fe70e8fda9d8")
-		(property "Reference" "R89"
-			(at 214.63 95.2499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 214.63 97.7899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 212.09 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 212.09 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 212.09 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6ffc67d2-4e60-4a8d-8c2b-dc905240f627")
-		)
-		(pin "2"
-			(uuid "cb72c6a4-a422-4f54-a499-2853691b64b6")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
-					(reference "R89")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 92.71 101.6 0)
 		(unit 1)
@@ -4169,166 +3748,6 @@
 			(project "euskoelECU"
 				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
 					(reference "#PWR0150")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 228.6 93.98 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e7e06a53-f1ce-4706-82e4-87227d3f2088")
-		(property "Reference" "C76"
-			(at 234.95 93.98 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "22n"
-			(at 232.41 93.98 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 228.6 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 228.6 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 228.6 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "5fb492cb-d3af-404b-a5f0-83047b329d99")
-		)
-		(pin "1"
-			(uuid "d193c354-82c5-40d4-8b70-b12b4e27e2df")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
-					(reference "C76")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 223.52 91.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f96ef245-360e-48c9-b40e-725e12de8963")
-		(property "Reference" "R90"
-			(at 223.52 86.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 223.52 88.9 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 223.52 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 223.52 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, small symbol"
-			(at 223.52 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2474bd4a-76e9-4e88-a91d-04ca9729d024")
-		)
-		(pin "2"
-			(uuid "f1c31a2b-74be-4763-b716-57d4ae0ddb30")
-		)
-		(instances
-			(project "euskoelECU"
-				(path "/3397f8d0-252d-4001-b6d6-47cdaea6328a/c20fd3ae-4b0e-49da-bb27-00906b8a8766"
-					(reference "R90")
 					(unit 1)
 				)
 			)
