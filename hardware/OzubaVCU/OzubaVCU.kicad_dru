@@ -1,0 +1,8 @@
+(version 1)
+
+# L7987 (U20, HTSSOP-16, 0.65 mm pitch): adjacent pads are 0.25 mm apart, so the
+# Battery net class clearance (0.3 mm) can't be met between its own pins.
+# Relax pad-to-pad clearance inside U20 only; tracks keep their net class clearance.
+(rule "U20 L7987 fine pitch"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U20') && B.memberOfFootprint('U20')")
+	(constraint clearance (min 0.2mm)))

@@ -1,5 +1,5 @@
-# EuskoelECU
-An electronic control unit for euskoelec driverless vehicles
+# OzubaVCU
+A vehicle control unit for euskoelec driverless vehicles
 
 ## Requirements
 - Reading 2 Analog pedal position sensors

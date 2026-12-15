@@ -51,3 +51,10 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# --- Enclosure exports (regenerate from OzubaVCU_enclosure.sc) ---
+hardware/enclosure/*.stl
+hardware/enclosure/*.3mf
+
+# --- Simulation binary results (regenerate by running the sims) ---
+hardware/simulation/results/*.npz
