@@ -58,3 +58,6 @@ hardware/enclosure/*.3mf
 
 # --- Simulation binary results (regenerate by running the sims) ---
 hardware/simulation/results/*.npz
+
+# --- Editor lock files ---
+.~*.lock
